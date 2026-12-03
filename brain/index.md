@@ -60,7 +60,8 @@ _newest first, status shown_
 - [[monetisation]] — free and publicly promised so; February's Stripe tiers superseded by ad-then-freemium phasing; what is left to charge for
 - [[native-app]] — the Kotlin Android app: phases 1–4 built in March, phase 5 (push, Play Store) open; iOS stays PWA
 - [[notifications]] — Web Push live since 2026-10-23 with three triggers and a sync-failure alert; Android push open
-- [[onboarding-and-conversion]] — landing page, coach checklist and hints, WhatsApp invite flow; no funnel numbers recorded
+- [[competitors]] — how other team apps let players answer, remind and charge; the no-account answer is the gap
+- [[onboarding-and-conversion]] — landing page, coach checklist, reply link without account, dashboard next-match block; funnel events since 2026-12-03
 - [[open-questions]] — planned-not-built, undecided choices, missing information; the unsourced-claims group is now empty
 - [[product-vision-and-roadmap]] — coordination tool → assistant coach; roadmap phases and their state
 - [[statistics-and-fair-playing-time]] — match stats, derived minutes, season dashboard; fairness for G-voetbal

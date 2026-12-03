@@ -2,7 +2,7 @@
 type: topic
 title: Onboarding and conversion
 created: 2026-10-23
-updated: 2026-10-23
+updated: 2026-12-03
 tags: [onboarding, conversion, landing-page, ux]
 sources: ["[[2026-02-26-onboarding-checklist-hints-design]]", "[[2026-03-02-growth-seo-viral-design]]", "[[2026-03-04-landing-page-conversion-design]]"]
 ---
@@ -33,8 +33,11 @@ The funnel is: search or shared link → landing page → register → create te
 ## Risks and tensions
 
 - **The one funnel number we have is bad.** 20 of 22 teams never got a second member with an account ([[2026-10-23-active-team-count]]). Whether coaches never share the link, players do not open it, or registration stops them is unknown; GTM events exist since 2026-03-09 and could say.
-- **Registration is the wall.** A player must create an account to answer availability; the February plan mentioned magic links, the build has e-mail and password. Whether a no-account availability answer was ever considered is unsourced.
-- **The last checklist step is a proxy** (visited team settings), not the real event (link shared).
+- **Registration was the wall.** A player had to create an account to answer availability. Built on 2026-12-03, after Yustin said to build all five follow-ups to this number: a team "reageerlink" (`/reageer/<token>`), one link for the group chat where a player or parent taps a name and answers per upcoming match, no account. It beat a personal link per player because one message in the team chat is how coaches already work; the price is that anyone with the link can answer for anyone and sees the player names, so the coach can replace the link in settings. The account stays as an optional upgrade from that page. [[competitors]] shows no established app offers this.
+- **The last checklist step is now the real event**: it completes when the coach shares or copies the reply link, or when a teammate has joined (2026-12-03). Before that it only meant "visited team settings".
+- **The dashboard says what needs doing** (2026-12-03): next match, how many answered, and the reminder, or the reply link when nobody answered yet. A player answers from the dashboard.
+- **The funnel is measured from 2026-12-03**: `reply_link_share`, `reply_page_view`, `reply_select_player`, `reply_answer`, `reply_join_click`. They only reach GA4 after the GTM container is re-imported.
+- **Automatic reminders already existed**: a daily push to players with an account who have not answered for a match within three days ([[notifications]]). Players without an account are reached through the coach's ready-made reminder, which now links to the reply link.
 
 ## Open questions
 
