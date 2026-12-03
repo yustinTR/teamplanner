@@ -200,3 +200,7 @@ Desk research across Spond, Teamy, TeamSnap, Heja, SportEasy, Voetbal.nl and the
 ## [2026-12-03] refactor | Reply without an account
 Pages touched: [[onboarding-and-conversion]], [[web-android-parity]]
 Team reply link with name picker, ready-made invite message, dashboard next-match block, checklist step on real sharing and funnel events built on web. The database migration and the GTM import were still waiting for Yustin's go-ahead when this was written.
+
+## [2026-12-03] refactor | Reply link live
+Pages touched: [[web-android-parity]]
+Yustin approved the migration; it was applied (32 teams, each with a unique reply token) and the web release went live. Saving was checked in a rolled-back trial against production, the page with a real team token. The GTM import for the new events is still open.
