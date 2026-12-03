@@ -21,6 +21,7 @@ export function createMockTeam(overrides?: Partial<Team>): Team {
     created_by: "user-coach-001",
     invite_code: "ABC123",
     share_token: null,
+    reply_token: "replytoken0123456789abcdef",
     formation: "4-3-3",
     team_type: "senioren",
     logo_url: null,

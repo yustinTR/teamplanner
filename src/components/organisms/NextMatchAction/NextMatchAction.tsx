@@ -1,0 +1,92 @@
+"use client";
+
+import { useAuthStore } from "@/stores/auth-store";
+import { useMatches } from "@/hooks/use-matches";
+import { usePlayers } from "@/hooks/use-players";
+import { useAvailability, useSetAvailability } from "@/hooks/use-availability";
+import { NextMatchCard } from "@/components/molecules/NextMatchCard";
+import { AvailabilityReminder } from "@/components/molecules/AvailabilityReminder";
+import { AvailabilityToggle } from "@/components/molecules/AvailabilityToggle";
+import { ReplyLinkShare } from "@/components/molecules/ReplyLinkShare";
+
+interface NextMatchActionProps {
+  /** ISO time to treat as "now"; defaults to the current time. */
+  now?: string;
+}
+
+/**
+ * Dashboard block that says what needs doing for the next match. The coach
+ * sees how many players answered, with the reminder (or the reply link when
+ * nobody answered yet). A player gets their own answer buttons.
+ */
+export function NextMatchAction({ now }: NextMatchActionProps) {
+  const { currentTeam, currentPlayer, isCoach } = useAuthStore();
+  const { data: matches } = useMatches(currentTeam?.id);
+  const { data: players } = usePlayers(currentTeam?.id);
+  const setAvailability = useSetAvailability();
+
+  const reference = now ? new Date(now) : new Date();
+  const next = matches?.find((m) => m.status === "upcoming" && new Date(m.match_date) > reference);
+  const { data: availability } = useAvailability(next?.id);
+
+  if (!currentTeam || !next) return null;
+
+  const squad = (players ?? []).filter((p) => p.role !== "staff");
+  const answeredIds = new Set((availability ?? []).map((a) => a.player_id));
+  const waiting = squad.filter((p) => !answeredIds.has(p.id));
+  const answered = squad.length - waiting.length;
+  const ready = !!players && !!availability;
+
+  const card = {
+    matchId: next.id,
+    opponent: next.opponent,
+    matchDate: next.match_date,
+    homeAway: next.home_away,
+  };
+
+  if (isCoach) {
+    return (
+      <NextMatchCard {...card} answered={ready ? answered : undefined} total={ready ? squad.length : undefined}>
+        {ready && squad.length > 0 && answered === 0 && currentTeam.reply_token ? (
+          <div className="space-y-2">
+            <p className="text-sm text-muted-foreground">
+              Nog niemand heeft gereageerd. Zet de reageerlink in de groepsapp: reageren kan zonder account.
+            </p>
+            <ReplyLinkShare
+              teamName={currentTeam.name}
+              replyToken={currentTeam.reply_token}
+              source="dashboard"
+              compact
+            />
+          </div>
+        ) : ready && waiting.length > 0 ? (
+          <AvailabilityReminder
+            names={waiting.map((p) => p.name)}
+            opponent={next.opponent}
+            matchDate={next.match_date}
+            homeAway={next.home_away}
+            matchPath={`/matches/${next.id}`}
+            replyToken={currentTeam.reply_token}
+          />
+        ) : null}
+      </NextMatchCard>
+    );
+  }
+
+  if (!currentPlayer) return <NextMatchCard {...card} />;
+
+  const mine = availability?.find((a) => a.player_id === currentPlayer.id)?.status ?? null;
+
+  return (
+    <NextMatchCard {...card}>
+      <div className="space-y-2">
+        <p className="text-sm text-neutral-700">{mine ? "Jouw reactie" : "Ben je erbij?"}</p>
+        <AvailabilityToggle
+          value={mine}
+          onChange={(status) => setAvailability.mutate({ playerId: currentPlayer.id, matchId: next.id, status })}
+          showLabels
+        />
+      </div>
+    </NextMatchCard>
+  );
+}

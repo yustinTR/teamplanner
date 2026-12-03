@@ -9,7 +9,7 @@ import { useMatches } from "@/hooks/use-matches";
 import {
   isChecklistDismissed,
   dismissChecklist,
-  hasVisitedInvite,
+  hasSharedInvite,
 } from "@/lib/onboarding";
 
 interface Step {
@@ -20,16 +20,16 @@ interface Step {
 
 const subscribe = () => () => {};
 const getChecklistDismissed = () => isChecklistDismissed();
-const getInviteVisited = () => hasVisitedInvite();
+const getInviteShared = () => hasSharedInvite();
 const serverDismissed = () => true;
-const serverInviteVisited = () => false;
+const serverInviteShared = () => false;
 
 export function OnboardingChecklist() {
   const { isCoach, currentTeam } = useAuthStore();
   const { data: players } = usePlayers(currentTeam?.id);
   const { data: matches } = useMatches(currentTeam?.id);
   const dismissed = useSyncExternalStore(subscribe, getChecklistDismissed, serverDismissed);
-  const inviteVisited = useSyncExternalStore(subscribe, getInviteVisited, serverInviteVisited);
+  const inviteShared = useSyncExternalStore(subscribe, getInviteShared, serverInviteShared);
   const [manualDismissed, setManualDismissed] = useState(false);
 
   if (!isCoach || !currentTeam || dismissed || manualDismissed) return null;
@@ -51,9 +51,10 @@ export function OnboardingChecklist() {
       completed: (matches?.length ?? 0) >= 1,
     },
     {
-      label: "Uitnodigingslink delen",
-      href: "/team/settings",
-      completed: inviteVisited,
+      label: "Reageerlink delen in de groepsapp",
+      href: "/team/settings#reageerlink",
+      // Done once the coach shared a link, or a teammate already joined.
+      completed: inviteShared || (players ?? []).some((p) => p.user_id && p.user_id !== currentTeam.created_by),
     },
   ];
 

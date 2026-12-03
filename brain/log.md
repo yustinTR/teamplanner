@@ -188,3 +188,15 @@ To get the 98 crawled-but-unindexed pages indexed, every exercise and age-group 
 ## [2026-12-03] refactor | SEO check
 Pages touched: [[growth-and-seo]]
 Indexed pages went from 28 to 124 after the coaching guides; 126 clicks and 9,730 impressions in 28 days. The gap is now click-through and positions 8 to 10, not indexing.
+
+## [2026-12-03] refactor | SEO follow-up for click-through
+Pages touched: [[growth-and-seo]]
+Lineup tool page strengthened for "opstelling maken", speelvormen article given a table and answer-first title, internal links to the age pages from every exercise, nofollow on sign-up links. Effect to be read in January.
+
+## [2026-12-03] refactor | Competitor research
+Pages touched: [[competitors]], [[onboarding-and-conversion]]
+Desk research across Spond, Teamy, TeamSnap, Heja, SportEasy, Voetbal.nl and the Dutch lineup tools: none of the established apps lets a first-time player answer without an account.
+
+## [2026-12-03] refactor | Reply without an account
+Pages touched: [[onboarding-and-conversion]], [[web-android-parity]]
+Team reply link with name picker, ready-made invite message, dashboard next-match block, checklist step on real sharing and funnel events built on web. The database migration and the GTM import were still waiting for Yustin's go-ahead when this was written.

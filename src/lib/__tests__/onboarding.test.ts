@@ -2,8 +2,8 @@ import { describe, it, expect, beforeEach, vi } from "vitest";
 import {
   isChecklistDismissed,
   dismissChecklist,
-  hasVisitedInvite,
-  markInviteVisited,
+  hasSharedInvite,
+  markInviteShared,
   isHintDismissed,
   dismissHint,
 } from "../onboarding";
@@ -49,12 +49,12 @@ describe("onboarding localStorage helpers", () => {
   });
 
   it("invite starts not visited", () => {
-    expect(hasVisitedInvite()).toBe(false);
+    expect(hasSharedInvite()).toBe(false);
   });
 
-  it("markInviteVisited persists", () => {
-    markInviteVisited();
-    expect(hasVisitedInvite()).toBe(true);
+  it("markInviteShared persists", () => {
+    markInviteShared();
+    expect(hasSharedInvite()).toBe(true);
   });
 
   it("hint starts not dismissed", () => {

@@ -1,5 +1,5 @@
 const CHECKLIST_DISMISSED_KEY = "onboarding_checklist_dismissed";
-const INVITE_VISITED_KEY = "onboarding_invite_visited";
+const INVITE_SHARED_KEY = "onboarding_invite_shared";
 const HINT_PREFIX = "hint_dismissed_";
 
 function getItem(key: string): boolean {
@@ -20,12 +20,13 @@ export function dismissChecklist(): void {
   setItem(CHECKLIST_DISMISSED_KEY);
 }
 
-export function hasVisitedInvite(): boolean {
-  return getItem(INVITE_VISITED_KEY);
+/** True once the coach actually shared or copied a team link (not just looked at it). */
+export function hasSharedInvite(): boolean {
+  return getItem(INVITE_SHARED_KEY);
 }
 
-export function markInviteVisited(): void {
-  setItem(INVITE_VISITED_KEY);
+export function markInviteShared(): void {
+  setItem(INVITE_SHARED_KEY);
 }
 
 export function isHintDismissed(hintKey: string): boolean {

@@ -10,6 +10,8 @@ interface AvailabilityToggleProps {
   value?: AvailabilityStatus | null;
   onChange: (status: AvailabilityStatus) => void;
   disabled?: boolean;
+  /** Show the text labels on small screens too (default: icons only below `sm`). */
+  showLabels?: boolean;
 }
 
 const options: { status: AvailabilityStatus; label: string; icon: typeof Check; activeClass: string }[] = [
@@ -33,7 +35,7 @@ const options: { status: AvailabilityStatus; label: string; icon: typeof Check; 
   },
 ];
 
-export function AvailabilityToggle({ value, onChange, disabled }: AvailabilityToggleProps) {
+export function AvailabilityToggle({ value, onChange, disabled, showLabels }: AvailabilityToggleProps) {
   return (
     <div className="flex gap-2">
       {options.map((option) => {
@@ -46,6 +48,8 @@ export function AvailabilityToggle({ value, onChange, disabled }: AvailabilityTo
             type="button"
             onClick={() => onChange(option.status)}
             disabled={disabled}
+            aria-pressed={isActive}
+            aria-label={option.label}
             whileTap={{ scale: 0.95 }}
             animate={isActive ? { scale: [1, 1.05, 1] } : {}}
             transition={isActive ? { scale: { duration: 0.3, ease: "easeInOut" } } : spring.snappy}
@@ -58,7 +62,7 @@ export function AvailabilityToggle({ value, onChange, disabled }: AvailabilityTo
             )}
           >
             <Icon className="size-4" />
-            <span className="hidden sm:inline">{option.label}</span>
+            <span className={showLabels ? undefined : "hidden sm:inline"}>{option.label}</span>
           </motion.button>
         );
       })}

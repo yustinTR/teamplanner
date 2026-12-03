@@ -11,6 +11,7 @@ function isPublicPath(pathname: string): boolean {
   return publicPaths.some((path) => pathname.startsWith(path)) ||
     pathname.startsWith("/join/") ||
     pathname.startsWith("/volg/") ||
+    pathname.startsWith("/reageer/") ||
     pathname.startsWith("/embed/");
 }
 
