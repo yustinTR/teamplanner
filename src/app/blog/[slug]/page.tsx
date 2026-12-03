@@ -199,6 +199,52 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                       {paragraph}
                     </p>
                   ))}
+                  {section.table && (
+                    <div className="mt-4 overflow-x-auto">
+                      <table className="w-full text-left text-sm">
+                        <thead>
+                          <tr className="border-b border-neutral-200 text-neutral-900">
+                            {section.table.head.map((cell) => (
+                              <th key={cell} scope="col" className="py-2 pr-4 font-semibold">
+                                {cell}
+                              </th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {section.table.rows.map((row) => (
+                            <tr key={row[0]} className="border-b border-neutral-100 text-neutral-700">
+                              {row.map((cell, i) =>
+                                i === 0 ? (
+                                  <th key={i} scope="row" className="whitespace-nowrap py-2 pr-4 font-medium text-neutral-900">
+                                    {cell}
+                                  </th>
+                                ) : (
+                                  <td key={i} className="whitespace-nowrap py-2 pr-4">
+                                    {cell}
+                                  </td>
+                                ),
+                              )}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  )}
+                  {section.links && (
+                    <ul className="mt-3 flex flex-wrap gap-x-4">
+                      {section.links.map((link) => (
+                        <li key={link.href}>
+                          <Link
+                            href={link.href}
+                            className="inline-flex min-h-[44px] items-center text-sm font-semibold text-primary-700 underline-offset-4 hover:underline"
+                          >
+                            {link.label}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </section>
                 {post.cta && post.cta.afterSection === index && (
                   <BlogCta

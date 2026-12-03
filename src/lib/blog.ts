@@ -27,6 +27,10 @@ export interface BlogPostCta {
 export interface BlogSection {
   heading: string;
   paragraphs: string[];
+  /** Small data table shown under the paragraphs. */
+  table?: { head: string[]; rows: string[][] };
+  /** Internal links shown under the section. */
+  links?: { label: string; href: string }[];
 }
 
 export const blogPosts: BlogPost[] = [
@@ -280,7 +284,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "voetbal-training-oefeningen",
-    title: "Voetbal training oefeningen voor de jeugd (+ thuis)",
+    title: "Voetbal training oefeningen voor jeugd (+ thuis)",
     description:
       "Vijf voetbaloefeningen voor de jeugdtraining, drie om thuis te doen en 79 gratis oefeningen op niveau en thema. Van warming-up tot partijvorm.",
     date: "2026-02-05",
@@ -320,6 +324,13 @@ export const blogPosts: BlogPost[] = [
           "1 tegen 1 op een klein doeltje (aanvallen en verdedigen, 15 min): twee rijen naast een doeltje, de trainer speelt de bal in, wie hem heeft valt aan. Kort en intensief, met veel herhalingen per speler.",
           "Partijvorm 4 tegen 4 op kleine doeltjes (partijvorm, 15 min): geen keepers, kleine velden, veel balcontacten. Eindig elke training met een partij — daar komen de spelers voor.",
         ],
+        links: [
+          { label: "Rondo 4 tegen 2", href: "/voetbaloefeningen/rondo-4-tegen-2" },
+          { label: "Passing in driehoek", href: "/voetbaloefeningen/passing-in-driehoek" },
+          { label: "Dribbelen en passeren", href: "/voetbaloefeningen/dribbelen-en-passeren" },
+          { label: "1 tegen 1 verdedigen", href: "/voetbaloefeningen/1-tegen-1-verdedigen" },
+          { label: "Partijvorm warming-up 4v4", href: "/voetbaloefeningen/partijvorm-warming-up-4v4" },
+        ],
       },
       {
         heading: "3 voetbaloefeningen voor thuis",
@@ -334,6 +345,16 @@ export const blogPosts: BlogPost[] = [
         paragraphs: [
           "MyTeamPlanner bevat een bibliotheek met 79 kant-en-klare voetbaloefeningen. Elke oefening heeft een duidelijke beschrijving, materiaallijst, en variaties voor verschillende niveaus.",
           "Filter op categorie (passing, positiespel, verdedigen, aanvallen, conditie), moeilijkheidsgraad (basis, gemiddeld, gevorderd), en teamtype (senioren, jeugd, G-team). Zo vind je in seconden de juiste oefening.",
+          "Je kunt alle oefeningen ook zonder account bekijken, met opzet, coachingspunten en variaties per leeftijd.",
+        ],
+        links: [
+          { label: "Alle 79 voetbaloefeningen bekijken", href: "/voetbaloefeningen" },
+          { label: "Oefeningen voor JO8 en JO9", href: "/voetbaloefeningen/leeftijd/jo8-jo9" },
+          { label: "Oefeningen voor JO10", href: "/voetbaloefeningen/leeftijd/jo10" },
+          { label: "Oefeningen voor JO11 en JO12", href: "/voetbaloefeningen/leeftijd/jo11-jo12" },
+          { label: "Oefeningen voor JO13 tot en met JO15", href: "/voetbaloefeningen/leeftijd/jo13-jo15" },
+          { label: "Oefeningen voor JO17 en JO19", href: "/voetbaloefeningen/leeftijd/jo17-jo19" },
+          { label: "Oefeningen voor senioren", href: "/voetbaloefeningen/leeftijd/senioren" },
         ],
       },
       {
@@ -396,7 +417,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "app-voetbaltrainer",
-    title: "Voetbaltrainer app: de beste apps voor coaches (2026)",
+    title: "Voetbaltrainer app: beste apps voor coaches 2026",
     description:
       "De beste voetbaltrainer apps voor amateurcoaches vergeleken: opstellingen, wisselschema's, aanwezigheid en trainingen. Welke past bij jouw team?",
     date: "2026-03-10",
@@ -564,7 +585,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "spelers-beoordelen-jeugdtrainer",
-    title: "Spelers beoordelen en ontwikkelen als jeugdtrainer",
+    title: "Spelers beoordelen en ontwikkelen: jeugdtrainer",
     description:
       "Hoe beoordeel je spelers eerlijk als jeugdtrainer? Praktische tips voor het bijhouden van vaardigheden en het stimuleren van ontwikkeling.",
     date: "2026-02-26",
@@ -613,7 +634,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "beste-voetbal-team-app",
-    title: "De beste gratis team app voor amateurvoetbal (2026)",
+    title: "Beste gratis team app voor amateurvoetbal (2026)",
     description:
       "Gratis voetbal team app gezocht? Vergelijk de populairste apps voor amateurvoetbal op beschikbaarheid, opstellingen, communicatie en wedstrijden.",
     date: "2026-04-10",
@@ -733,7 +754,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "beschikbaarheid-bijhouden-team",
-    title: "Beschikbaarheid bijhouden: stop met WhatsApp-chaos",
+    title: "Beschikbaarheid bijhouden zonder WhatsApp-chaos",
     description:
       "Beschikbaarheid bijhouden voor je voetbalteam hoeft niet via WhatsApp. Ontdek hoe een team app je uren per week bespaart en hoe spelers met één tik reageren.",
     date: "2026-04-10",
@@ -789,9 +810,9 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "speelvormen-jeugdvoetbal-knvb",
-    title: "Speelvormen jeugdvoetbal KNVB: 6, 8 en 11 tegen 11",
+    title: "Speeltijd en veld per leeftijd (KNVB jeugd)",
     description:
-      "Welke speelvorm hoort bij welke leeftijd? De KNVB-speelvormen voor JO8 tot en met JO13: spelers, speeltijd en veld, met opstellingen per vorm.",
+      "JO8 en JO9 spelen 2x 20 minuten, JO10 2x 25, JO11 tot en met JO13 2x 30. Alle KNVB-speelvormen met speeltijd, veld en opstelling per leeftijd.",
     date: "2026-11-09",
     readingTime: "4 min",
     featureLink: "/features/opstellingen",
@@ -799,6 +820,9 @@ export const blogPosts: BlogPost[] = [
     keywords: [
       "speelvormen jeugdvoetbal",
       "knvb speelvormen pupillen",
+      "speeltijd jo13",
+      "speeltijd jo11",
+      "veld jo8",
       "6 tegen 6 voetbal",
       "8 tegen 8 voetbal",
       "jo11 8 tegen 8",
@@ -820,12 +844,27 @@ export const blogPosts: BlogPost[] = [
           "De KNVB laat jeugdteams op kleinere velden met minder spelers voetballen, zodat iedereen vaker aan de bal komt. JO8, JO9 en JO10 spelen 6 tegen 6. JO11 en JO12 spelen 8 tegen 8. Vanaf JO13 is het 11 tegen 11 op een heel veld.",
           "Twijfel je over jouw team, kijk dan naar de leeftijdscategorie in de competitie-indeling van je district: die bepaalt de speelvorm, niet het aantal spelers in je selectie.",
         ],
+        table: {
+          head: ["Leeftijd", "Speelvorm", "Speeltijd", "Veld"],
+          rows: [
+            ["JO8 en JO9", "6 tegen 6", "2x 20 min", "42,5 x 30 m"],
+            ["JO10", "6 tegen 6", "2x 25 min", "42,5 x 30 m"],
+            ["JO11 en JO12", "8 tegen 8", "2x 30 min", "64 x 42,5 m"],
+            ["JO13", "11 tegen 11", "2x 30 min", "heel veld"],
+          ],
+        },
       },
       {
         heading: "6 tegen 6: JO8, JO9 en JO10",
         paragraphs: [
           "Een keeper en vijf veldspelers, op een veld van 42,5 bij 30 meter met pupillendoelen van 5 bij 2 meter. JO8 en JO9 spelen 2x 20 minuten, JO10 2x 25 minuten. Halverwege elke helft is er een time-out van maximaal 2 minuten.",
           "Gangbare opstellingen zijn 2-2-1, 1-3-1 en 2-1-2. Met een selectie van acht of negen spelers zitten er steeds twee of drie op de bank, dus een wisselschema is geen overbodige luxe. Maak er een met de wisselschema-tool voor 6 tegen 6.",
+        ],
+        links: [
+          { label: "Wisselschema 6 tegen 6 maken", href: "/tools/wisselschema/6-tegen-6" },
+          { label: "Opstelling 6 tegen 6 maken", href: "/tools/opstelling/6-tegen-6" },
+          { label: "Oefeningen voor JO8 en JO9", href: "/voetbaloefeningen/leeftijd/jo8-jo9" },
+          { label: "Oefeningen voor JO10", href: "/voetbaloefeningen/leeftijd/jo10" },
         ],
       },
       {
@@ -834,6 +873,11 @@ export const blogPosts: BlogPost[] = [
           "Een keeper en zeven veldspelers, op een veld van 64 bij 42,5 meter met een maat 5-bal. De speeltijd is 2x 30 minuten, met halverwege elke helft een time-out van maximaal 2 minuten. Strafschoppen worden genomen vanaf 9 meter.",
           "De 3-3-1 is de meest gebruikte opstelling; 2-3-2, 2-4-1 en 3-2-2 zijn goede alternatieven. Op de pagina's voor opstelling en wisselschema 8 tegen 8 vind je per formatie wanneer je hem kiest.",
         ],
+        links: [
+          { label: "Wisselschema 8 tegen 8 maken", href: "/tools/wisselschema/8-tegen-8" },
+          { label: "Opstelling 8 tegen 8 maken", href: "/tools/opstelling/8-tegen-8" },
+          { label: "Oefeningen voor JO11 en JO12", href: "/voetbaloefeningen/leeftijd/jo11-jo12" },
+        ],
       },
       {
         heading: "11 tegen 11: vanaf JO13",
@@ -841,11 +885,20 @@ export const blogPosts: BlogPost[] = [
           "Vanaf JO13 spelen teams 11 tegen 11 op een heel veld. JO13 speelt 2x 30 minuten; de speeltijd loopt met de leeftijd op tot 2x 45 minuten bij de senioren.",
           "De overstap van 8 naar 11 spelers is groot: meer ruimte, meer posities en een buitenspelregel die er nu echt toe doet. Begin met een overzichtelijke 4-3-3 of 4-4-2 en geef spelers de tijd om aan de nieuwe posities te wennen.",
         ],
+        links: [
+          { label: "Wisselschema 11 tegen 11 maken", href: "/tools/wisselschema/11-tegen-11" },
+          { label: "Opstelling 11 tegen 11 maken", href: "/tools/opstelling/11-tegen-11" },
+          { label: "Oefeningen voor JO13 tot en met JO15", href: "/voetbaloefeningen/leeftijd/jo13-jo15" },
+        ],
       },
       {
         heading: "En 7 tegen 7?",
         paragraphs: [
           "7 tegen 7 is geen KNVB-speelvorm voor de jeugd, maar kom je wel tegen bij 7x7-competities voor senioren en veteranen, op toernooien en bij G-voetbal. Daarvoor zijn er aparte pagina's voor opstelling en wisselschema 7 tegen 7.",
+        ],
+        links: [
+          { label: "Opstelling 7 tegen 7 maken", href: "/tools/opstelling/7-tegen-7" },
+          { label: "Wisselschema 7 tegen 7 maken", href: "/tools/wisselschema/7-tegen-7" },
         ],
       },
     ],

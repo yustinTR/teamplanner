@@ -6,14 +6,14 @@ import { Calendar, Users, ClipboardList, Dumbbell, ArrowRight, Check } from "luc
 import { Breadcrumbs } from "@/components/molecules/Breadcrumbs";
 
 export const metadata: Metadata = {
-  title: "Opstelling maken voor voetbal — gratis app",
+  title: "Opstelling app voor je voetbalteam — gratis",
   description:
-    "Opstelling maken voor je voetbalteam: sleep spelers op het veld, plan wissels met eerlijke speeltijd en deel de opstelling. Voor 11, 8 en 6 tegen 6.",
+    "De opstelling-app voor je voetbalteam: sleep beschikbare spelers op het veld, plan wissels met eerlijke speeltijd en bewaar elke wedstrijd. Gratis.",
   alternates: {
     canonical: "https://www.myteamplanner.nl/features/opstellingen",
   },
   openGraph: {
-    title: "Opstelling maken voor voetbal — gratis app",
+    title: "Opstelling app voor je voetbalteam — gratis",
     description: "Voetbalopstelling maken met drag & drop en direct delen met je team. Formaties voor 11, 8, 7 en 6 tegen 6.",
     url: "https://www.myteamplanner.nl/features/opstellingen",
     images: [{ url: "/api/og", width: 1200, height: 630 }],

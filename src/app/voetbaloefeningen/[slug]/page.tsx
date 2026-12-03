@@ -10,6 +10,7 @@ import { ExerciseSignupCta } from "@/components/molecules/ExerciseSignupCta";
 import { EXERCISE_CATEGORY_LABELS } from "@/lib/constants";
 import { getExerciseGuide } from "@/lib/exercise-guides";
 import {
+  AGE_GROUPS,
   EXERCISES_BASE_PATH,
   exercisePath,
   exerciseSlug,
@@ -64,6 +65,7 @@ export default async function PublicExercisePage({ params }: ExercisePageProps) 
   const category = EXERCISE_CATEGORY_LABELS[exercise.category] ?? exercise.category;
   const related = relatedExercises(exercises, exercise);
   const guide = getExerciseGuide(slug);
+  const ageGroups = AGE_GROUPS.filter((g) => exercise.team_types?.includes(g.teamType));
 
   return (
     <div className="min-h-screen bg-white">
@@ -90,6 +92,24 @@ export default async function PublicExercisePage({ params }: ExercisePageProps) 
                 <FaqList items={guide.faq} />
               </div>
             </>
+          )}
+
+          {ageGroups.length > 0 && (
+            <nav aria-label="Oefeningen per leeftijd" className="mt-8">
+              <h2 className="text-sm font-semibold text-neutral-700">Meer oefeningen per leeftijd</h2>
+              <ul className="mt-2 flex flex-wrap gap-2">
+                {ageGroups.map((g) => (
+                  <li key={g.slug}>
+                    <Link
+                      href={`${EXERCISES_BASE_PATH}/leeftijd/${g.slug}`}
+                      className="inline-flex min-h-[44px] items-center rounded-full border border-neutral-200 px-4 text-sm font-medium text-neutral-700 hover:border-primary-600 hover:text-primary-700"
+                    >
+                      {g.label === "senioren" ? "Senioren" : g.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
           )}
 
           <div className="mt-8">

@@ -67,7 +67,7 @@ export default function LineupMakerToolPage() {
         <div className="mx-auto max-w-2xl">
           <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Tools" }, { label: "Opstelling maken" }]} />
           <h1 className="mt-6 text-2xl font-extrabold tracking-tight text-neutral-900 sm:text-3xl">
-            Voetbal opstelling maken
+            Opstelling maken voor je voetbalteam
           </h1>
           <p className="mt-3 text-lg text-muted-foreground">
             Kies je speelvorm en formatie, vul je spelers in en deel de opstelling als afbeelding in de
@@ -79,6 +79,50 @@ export default function LineupMakerToolPage() {
           </div>
 
           <section className="mt-12 space-y-3 text-neutral-700">
+            <h2 className="text-xl font-bold text-neutral-900">Zo maak je een opstelling</h2>
+            <ol className="list-decimal space-y-2 pl-5 leading-relaxed">
+              <li>
+                <span className="font-semibold text-neutral-900">Kies de speelvorm.</span> 11 tegen 11,
+                8 tegen 8, 7 tegen 7 of 6 tegen 6. De tool laat alleen formaties zien die daarbij passen.
+              </li>
+              <li>
+                <span className="font-semibold text-neutral-900">Kies een formatie.</span> Twijfel je,
+                begin dan met 4-3-3 bij 11 tegen 11, 3-3-1 bij 8 tegen 8 of 2-2-1 bij 6 tegen 6. Die
+                zijn overzichtelijk en geven elke speler een duidelijke taak.
+              </li>
+              <li>
+                <span className="font-semibold text-neutral-900">Vul je spelers in.</span> Typ de namen
+                onder elkaar. De eerste naam is de keeper, daarna volgen verdediging, middenveld en
+                aanval. Wie overblijft, staat op de bank.
+              </li>
+              <li>
+                <span className="font-semibold text-neutral-900">Zet iedereen op de goede plek.</span>{" "}
+                Onder ‘Wie staat waar?’ wissel je twee spelers van positie.
+              </li>
+              <li>
+                <span className="font-semibold text-neutral-900">Deel de opstelling.</span> Als
+                afbeelding of als tekst, bijvoorbeeld in de groepsapp van het team.
+              </li>
+            </ol>
+          </section>
+
+          <section className="mt-10 space-y-3 text-neutral-700">
+            <h2 className="text-xl font-bold text-neutral-900">Tips voor een goede opstelling</h2>
+            <p className="leading-relaxed">
+              Begin bij de as: keeper, centrale verdediger, centrale middenvelder en spits. Staan daar
+              spelers die zich er prettig voelen, dan valt de rest makkelijker op zijn plek. Zet
+              linksbenige spelers waar het kan op links, zodat ze de bal aan de buitenkant kunnen
+              meenemen.
+            </p>
+            <p className="leading-relaxed">
+              Bij de jeugd is het slim om spelers niet het hele seizoen op dezelfde positie te zetten.
+              Wie ook eens verdedigt of aanvalt, leert het spel beter begrijpen. Maak de opstelling een
+              dag van tevoren en deel hem, dan weet iedereen bij aankomst waar hij staat en hoef je in
+              de kleedkamer niets meer uit te leggen.
+            </p>
+          </section>
+
+          <section className="mt-10 space-y-3 text-neutral-700">
             <h2 className="text-xl font-bold text-neutral-900">Welke speelvorm hoort bij je team?</h2>
             <p className="leading-relaxed">
               Volgens de KNVB spelen JO8 tot en met JO10 6 tegen 6, JO11 en JO12 8 tegen 8 en vanaf

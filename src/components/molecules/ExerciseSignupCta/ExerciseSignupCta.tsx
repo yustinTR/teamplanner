@@ -34,6 +34,7 @@ export function ExerciseSignupCta({ exerciseId, exerciseSlug }: ExerciseSignupCt
       <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:items-center">
         <Link
           href={`/register?next=${next}`}
+          rel="nofollow"
           onClick={() => track("register")}
           className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg bg-primary-600 px-5 text-sm font-medium text-white transition-colors hover:bg-primary-700"
         >
@@ -42,6 +43,7 @@ export function ExerciseSignupCta({ exerciseId, exerciseSlug }: ExerciseSignupCt
         </Link>
         <Link
           href={`/login?next=${next}`}
+          rel="nofollow"
           onClick={() => track("login")}
           className="inline-flex min-h-[44px] items-center justify-center rounded-lg px-4 text-sm font-medium text-primary-700 hover:bg-primary-100"
         >
