@@ -9,6 +9,7 @@ import { Button } from "@/components/atoms/Button";
 import { TopPlayerCard } from "@/components/molecules/TopPlayerCard";
 import { OnboardingChecklist } from "@/components/molecules/OnboardingChecklist";
 import { AndroidAppHint } from "@/components/molecules/AndroidAppHint";
+import { NextMatchAction } from "@/components/organisms/NextMatchAction";
 import { useTeamSeasonStats } from "@/hooks/use-player-stats";
 import { currentSeason, seasonLabel } from "@/lib/season";
 
@@ -107,6 +108,7 @@ export default function DashboardPage() {
       {/* Quick action cards */}
       <div className="-mt-4 grid gap-3 px-4 pb-4">
         <OnboardingChecklist />
+        <NextMatchAction />
         <AndroidAppHint />
 
         <Link href="/matches">

@@ -7,8 +7,10 @@ interface ReminderContext {
   opponent: string;
   matchDate: string;
   homeAway: "home" | "away";
-  /** Link to the match in the app, where players answer. */
+  /** Link to the match in the app, where players with an account answer. */
   matchUrl: string;
+  /** The team's reply link, where anyone answers without an account. Preferred when set. */
+  replyUrl?: string;
 }
 
 const TIME_ZONE = "Europe/Amsterdam";
@@ -29,7 +31,9 @@ export function availabilityReminderText(names: string[], context: ReminderConte
     `Wie kan er ${day} mee tegen ${context.opponent}? (${time}, ${side})`,
     "",
     `Nog geen reactie van ${joinNames(names)}.`,
-    `Geef het even door in de app: ${context.matchUrl}`,
+    context.replyUrl
+      ? `Geef het even door via deze link, zonder account: ${context.replyUrl}`
+      : `Geef het even door in de app: ${context.matchUrl}`,
     "Of laat het hier weten. Dank je!",
   ].join("\n");
 }

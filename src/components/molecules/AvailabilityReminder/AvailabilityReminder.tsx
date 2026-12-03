@@ -5,6 +5,7 @@ import { BellRing, Check } from "lucide-react";
 import { Button } from "@/components/atoms/Button";
 import { availabilityReminderText } from "@/lib/availability-reminder";
 import { trackEvent } from "@/lib/gtm";
+import { getReplyUrl } from "@/lib/utils";
 
 interface AvailabilityReminderProps {
   /** Players who have not answered yet. */
@@ -14,13 +15,15 @@ interface AvailabilityReminderProps {
   homeAway: "home" | "away";
   /** "/matches/<id>"; made absolute when shared. */
   matchPath: string;
+  /** The team's reply token; when set the reminder links to the no-account reply page. */
+  replyToken?: string | null;
 }
 
 /**
  * Lets the coach send one ready-made reminder to the team chat, naming the
  * players who have not answered. Uses the share sheet, or copies the text.
  */
-export function AvailabilityReminder({ names, opponent, matchDate, homeAway, matchPath }: AvailabilityReminderProps) {
+export function AvailabilityReminder({ names, opponent, matchDate, homeAway, matchPath, replyToken }: AvailabilityReminderProps) {
   const [copied, setCopied] = useState(false);
 
   if (!names.length) return null;
@@ -31,6 +34,7 @@ export function AvailabilityReminder({ names, opponent, matchDate, homeAway, mat
       matchDate,
       homeAway,
       matchUrl: `${window.location.origin}${matchPath}`,
+      replyUrl: replyToken ? getReplyUrl(replyToken) : undefined,
     });
     if (typeof navigator.share === "function") {
       try {

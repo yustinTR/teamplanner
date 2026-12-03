@@ -593,6 +593,7 @@ export type Database = {
           last_synced_at: string | null
           logo_url: string | null
           name: string
+          reply_token: string
           share_token: string | null
           show_ratings: boolean
           team_type: Database["public"]["Enums"]["team_type"]
@@ -615,6 +616,7 @@ export type Database = {
           last_synced_at?: string | null
           logo_url?: string | null
           name: string
+          reply_token?: string
           share_token?: string | null
           show_ratings?: boolean
           team_type?: Database["public"]["Enums"]["team_type"]
@@ -637,6 +639,7 @@ export type Database = {
           last_synced_at?: string | null
           logo_url?: string | null
           name?: string
+          reply_token?: string
           share_token?: string | null
           show_ratings?: boolean
           team_type?: Database["public"]["Enums"]["team_type"]
@@ -745,6 +748,10 @@ export type Database = {
         Args: { share_token_input: string }
         Returns: Json
       }
+      get_team_reply_view: {
+        Args: { reply_token_input: string }
+        Returns: Json
+      }
       get_team_by_invite_code: {
         Args: { invite_code_input: string }
         Returns: Json
@@ -752,6 +759,15 @@ export type Database = {
       is_team_admin: { Args: { check_team_id: string }; Returns: boolean }
       join_team_by_invite_code: {
         Args: { invite_code_input: string; user_name: string }
+        Returns: Json
+      }
+      set_availability_by_reply_token: {
+        Args: {
+          match_id_input: string
+          player_id_input: string
+          reply_token_input: string
+          status_input: string
+        }
         Returns: Json
       }
     }

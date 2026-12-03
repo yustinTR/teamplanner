@@ -91,6 +91,7 @@ export function AvailabilityGrid({ matchId, reminder }: AvailabilityGridProps) {
         <AvailabilityReminder
           names={groups.none.map((p) => p.name)}
           matchPath={`/matches/${matchId}`}
+          replyToken={currentTeam?.reply_token}
           {...reminder}
         />
       )}

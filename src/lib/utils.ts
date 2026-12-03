@@ -67,3 +67,11 @@ export function getFollowUrl(shareToken: string): string {
     : process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
   return `${baseUrl}/volg/${shareToken}`;
 }
+
+/** Public page where players and parents answer availability without an account. */
+export function getReplyUrl(replyToken: string): string {
+  const baseUrl = typeof window !== "undefined"
+    ? window.location.origin
+    : process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
+  return `${baseUrl}/reageer/${replyToken}`;
+}
