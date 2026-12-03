@@ -188,3 +188,7 @@ To get the 98 crawled-but-unindexed pages indexed, every exercise and age-group 
 ## [2026-12-03] refactor | SEO check
 Pages touched: [[growth-and-seo]]
 Indexed pages went from 28 to 124 after the coaching guides; 126 clicks and 9,730 impressions in 28 days. The gap is now click-through and positions 8 to 10, not indexing.
+
+## [2026-12-03] refactor | SEO follow-up for click-through
+Pages touched: [[growth-and-seo]]
+Lineup tool page strengthened for "opstelling maken", speelvormen article given a table and answer-first title, internal links to the age pages from every exercise, nofollow on sign-up links. Effect to be read in January.
