@@ -204,3 +204,7 @@ Team reply link with name picker, ready-made invite message, dashboard next-matc
 ## [2026-12-03] refactor | Reply link live
 Pages touched: [[web-android-parity]]
 Yustin approved the migration; it was applied (32 teams, each with a unique reply token) and the web release went live. Saving was checked in a rolled-back trial against production, the page with a real team token. The GTM import for the new events is still open.
+
+## [2026-12-03] refactor | GTM version 7
+Pages touched: [[onboarding-and-conversion]]
+GTM import with the reply-link events merged (only the "App events (GA4)" trigger changed) and published as container version 7 at Yustin's request.
