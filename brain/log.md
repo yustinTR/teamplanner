@@ -216,3 +216,7 @@ Database reading six days after the reply link: 37 teams, 3 with an upcoming mat
 ## [2026-12-09] refactor | Programme step
 Pages touched: [[onboarding-and-conversion]], [[web-android-parity]]
 Because only 3 of 37 teams had an upcoming match, creating a team now leads to a programme step (voetbal.nl import or several matches at once) and the dashboard asks for the programme when nothing is planned. Built on develop; the release was waiting for Yustin's go-ahead when this was written. Android owes the same.
+
+## [2026-12-09] refactor | Programme step live
+Pages touched: [[web-android-parity]]
+Released to production after Yustin's go-ahead. The GTM import for its four events is still open.
