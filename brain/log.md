@@ -212,3 +212,7 @@ GTM import with the reply-link events merged (only the "App events (GA4)" trigge
 ## [2026-12-09] refactor | Usage analysis
 Pages touched: [[onboarding-and-conversion]]
 Database reading six days after the reply link: 37 teams, 3 with an upcoming match, 11 without any match, 6 that ever saved a lineup, 2 with a second member. New teams plan one match and stop. No sign yet that players use the reply link.
+
+## [2026-12-09] refactor | Programme step
+Pages touched: [[onboarding-and-conversion]], [[web-android-parity]]
+Because only 3 of 37 teams had an upcoming match, creating a team now leads to a programme step (voetbal.nl import or several matches at once) and the dashboard asks for the programme when nothing is planned. Built on develop; the release was waiting for Yustin's go-ahead when this was written. Android owes the same.
