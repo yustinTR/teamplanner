@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { CalendarPlus } from "lucide-react";
 import { useAuthStore } from "@/stores/auth-store";
 import { useMatches } from "@/hooks/use-matches";
 import { usePlayers } from "@/hooks/use-players";
@@ -29,7 +31,33 @@ export function NextMatchAction({ now }: NextMatchActionProps) {
   const next = matches?.find((m) => m.status === "upcoming" && new Date(m.match_date) > reference);
   const { data: availability } = useAvailability(next?.id);
 
-  if (!currentTeam || !next) return null;
+  if (!currentTeam) return null;
+
+  if (!next) {
+    // Without a next match there is nothing to answer: ask the coach for the programme.
+    if (!isCoach || !matches) return null;
+    return (
+      <section aria-label="Geen wedstrijd gepland" className="rounded-xl bg-white p-4 shadow-md">
+        <div className="flex items-start gap-3">
+          <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary-100">
+            <CalendarPlus className="size-5 text-primary-700" aria-hidden />
+          </div>
+          <div className="min-w-0">
+            <h2 className="text-base font-semibold text-neutral-900">Er staat geen wedstrijd gepland</h2>
+            <p className="mt-0.5 text-sm text-muted-foreground">
+              Zet je programma erin, dan kan je team doorgeven wie erbij is.
+            </p>
+          </div>
+        </div>
+        <Link
+          href="/team/programma"
+          className="mt-3 flex min-h-[44px] items-center justify-center rounded-lg bg-primary-600 px-4 text-sm font-semibold text-white hover:bg-primary-700"
+        >
+          Programma toevoegen
+        </Link>
+      </section>
+    );
+  }
 
   const squad = (players ?? []).filter((p) => p.role !== "staff");
   const answeredIds = new Set((availability ?? []).map((a) => a.player_id));

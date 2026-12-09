@@ -89,6 +89,7 @@ vi.mock("@/hooks/use-matches", async () => {
     useMatches: () => ({ data: MOCK_MATCHES, isLoading: false, isError: false, error: null }),
     useMatch: () => ({ data: MOCK_MATCHES[0], isLoading: false, isError: false, error: null }),
     useCreateMatch: () => noopMutation,
+    useCreateMatches: () => noopMutation,
     useUpdateMatch: () => noopMutation,
     useCancelMatch: () => noopMutation,
     useRefreshMatches: () => noopMutation,

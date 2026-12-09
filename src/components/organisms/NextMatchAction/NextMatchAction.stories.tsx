@@ -85,8 +85,18 @@ export const PlayerNotAnswered: Story = {
   },
 };
 
-/** After the last planned match there is nothing to show. */
-export const NoUpcomingMatch: Story = {
+/** Coach with nothing planned is asked for the programme. */
+export const CoachNoUpcomingMatch: Story = {
   args: { now: "2027-01-01T10:00:00Z" },
   decorators: [withRole(true)],
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(await canvas.findByRole("link", { name: "Programma toevoegen" })).toHaveAttribute("href", "/team/programma");
+  },
+};
+
+/** A player with nothing planned sees nothing. */
+export const PlayerNoUpcomingMatch: Story = {
+  args: { now: "2027-01-01T10:00:00Z" },
+  decorators: [withRole(false)],
 };

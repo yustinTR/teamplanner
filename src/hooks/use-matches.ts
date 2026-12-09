@@ -93,6 +93,24 @@ export function useCreateMatch() {
   });
 }
 
+/** Adds several matches in one request, for entering a programme at once. */
+export function useCreateMatches() {
+  const supabase = createClient();
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async (matches: MatchInsert[]) => {
+      const { data, error } = await supabase.from("matches").insert(matches).select();
+      if (error) throw error;
+      return data;
+    },
+    onSuccess: (data) => {
+      if (data[0]) queryClient.invalidateQueries({ queryKey: ["matches", data[0].team_id] });
+      trackEvent("create_matches_bulk", { matches: String(data.length) });
+    },
+  });
+}
+
 export function useUpdateMatch() {
   const supabase = createClient();
   const queryClient = useQueryClient();

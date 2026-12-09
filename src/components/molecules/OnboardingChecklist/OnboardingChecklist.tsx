@@ -46,8 +46,8 @@ export function OnboardingChecklist() {
       completed: (players?.length ?? 0) >= 1,
     },
     {
-      label: "Eerste wedstrijd plannen",
-      href: "/matches",
+      label: "Wedstrijdprogramma toevoegen",
+      href: "/team/programma",
       completed: (matches?.length ?? 0) >= 1,
     },
     {

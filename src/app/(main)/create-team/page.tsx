@@ -51,7 +51,8 @@ export default function CreateTeamPage() {
               });
               clearToolHandoff();
             }
-            router.push("/");
+            // Straight on to the programme: without a next match there is nothing to answer.
+            router.push("/team/programma?nieuw=1");
             router.refresh();
           }}
         />

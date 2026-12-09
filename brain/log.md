@@ -200,3 +200,19 @@ Desk research across Spond, Teamy, TeamSnap, Heja, SportEasy, Voetbal.nl and the
 ## [2026-12-03] refactor | Reply without an account
 Pages touched: [[onboarding-and-conversion]], [[web-android-parity]]
 Team reply link with name picker, ready-made invite message, dashboard next-match block, checklist step on real sharing and funnel events built on web. The database migration and the GTM import were still waiting for Yustin's go-ahead when this was written.
+
+## [2026-12-03] refactor | Reply link live
+Pages touched: [[web-android-parity]]
+Yustin approved the migration; it was applied (32 teams, each with a unique reply token) and the web release went live. Saving was checked in a rolled-back trial against production, the page with a real team token. The GTM import for the new events is still open.
+
+## [2026-12-03] refactor | GTM version 7
+Pages touched: [[onboarding-and-conversion]]
+GTM import with the reply-link events merged (only the "App events (GA4)" trigger changed) and published as container version 7 at Yustin's request.
+
+## [2026-12-09] refactor | Usage analysis
+Pages touched: [[onboarding-and-conversion]]
+Database reading six days after the reply link: 37 teams, 3 with an upcoming match, 11 without any match, 6 that ever saved a lineup, 2 with a second member. New teams plan one match and stop. No sign yet that players use the reply link.
+
+## [2026-12-09] refactor | Programme step
+Pages touched: [[onboarding-and-conversion]], [[web-android-parity]]
+Because only 3 of 37 teams had an upcoming match, creating a team now leads to a programme step (voetbal.nl import or several matches at once) and the dashboard asks for the programme when nothing is planned. Built on develop; the release was waiting for Yustin's go-ahead when this was written. Android owes the same.
