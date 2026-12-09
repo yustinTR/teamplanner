@@ -208,3 +208,7 @@ Yustin approved the migration; it was applied (32 teams, each with a unique repl
 ## [2026-12-03] refactor | GTM version 7
 Pages touched: [[onboarding-and-conversion]]
 GTM import with the reply-link events merged (only the "App events (GA4)" trigger changed) and published as container version 7 at Yustin's request.
+
+## [2026-12-09] refactor | Usage analysis
+Pages touched: [[onboarding-and-conversion]]
+Database reading six days after the reply link: 37 teams, 3 with an upcoming match, 11 without any match, 6 that ever saved a lineup, 2 with a second member. New teams plan one match and stop. No sign yet that players use the reply link.

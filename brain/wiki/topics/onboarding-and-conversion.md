@@ -2,7 +2,7 @@
 type: topic
 title: Onboarding and conversion
 created: 2026-10-23
-updated: 2026-12-03
+updated: 2026-12-09
 tags: [onboarding, conversion, landing-page, ux]
 sources: ["[[2026-02-26-onboarding-checklist-hints-design]]", "[[2026-03-02-growth-seo-viral-design]]", "[[2026-03-04-landing-page-conversion-design]]"]
 ---
@@ -38,6 +38,8 @@ The funnel is: search or shared link → landing page → register → create te
 - **The dashboard says what needs doing** (2026-12-03): next match, how many answered, and the reminder, or the reply link when nobody answered yet. A player answers from the dashboard.
 - **The funnel is measured from 2026-12-03**: `reply_link_share`, `reply_page_view`, `reply_select_player`, `reply_answer`, `reply_join_click`. They reach GA4 since GTM container version 7 (2026-12-03).
 - **Automatic reminders already existed**: a daily push to players with an account who have not answered for a match within three days ([[notifications]]). Players without an account are reached through the coach's ready-made reminder, which now links to the reply link.
+
+- **The programme runs dry (reading of 2026-12-09).** Of 37 teams only 3 have an upcoming match, 11 never had one and 3 use the voetbal.nl import; the 10 teams of the last 30 days planned at most two matches each. Without a next match there is nothing to answer, so the reply link, the reminder and the dashboard block have nothing to show. 6 teams ever saved a lineup, 2 have a second member, 1 user has push on. 13 of 57 accounts never confirmed their email and have no team. Answers since 2026-12-03 came in per team within one to three minutes for the whole squad, which reads as the coach filling them in, not players using the link; GA4 was not checked.
 
 ## Open questions
 
