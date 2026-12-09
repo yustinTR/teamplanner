@@ -220,3 +220,7 @@ Because only 3 of 37 teams had an upcoming match, creating a team now leads to a
 ## [2026-12-09] refactor | Programme step live
 Pages touched: [[web-android-parity]]
 Released to production after Yustin's go-ahead. The GTM import for its four events is still open.
+
+## [2026-12-09] refactor | GTM version 8
+
+GTM import with the programme-step events (`create_matches_bulk`, `programme_step_view`, `programme_import_click`, `programme_skip`) merged (only the "App events (GA4)" trigger changed) and published as container version 8 at Yustin's request. The live container script contains all four names.
