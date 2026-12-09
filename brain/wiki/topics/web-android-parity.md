@@ -33,7 +33,7 @@ Android ([[teamplanner-android]]) was built to the web app as it stood on 2026-0
 | Coach reminder for players who have not answered (share a ready-made message) | yes (2026-11-10) | no | Android owes it: a button under the grid that opens the share sheet with the same text |
 | Reply link: answer availability without an account (`/reageer/<token>`), ready-made invite message, reset in settings | yes (2026-12-03) | no | The page is web-only by nature. Android owes the share button for the reply link (settings and dashboard) and the reminder text that points at it |
 | Dashboard "next match" block: answered count plus reminder or own answer | yes (2026-12-03) | no | Android owes it |
-| Programme step after creating a team; several matches at once; dashboard prompt when nothing is planned | built 2026-12-09 | no | Android owes it |
+| Programme step after creating a team; several matches at once; dashboard prompt when nothing is planned | yes (2026-12-09) | no | Android owes it |
 | Player list, detail, CRUD, photo upload, deactivate | yes | yes | parity |
 | Skills radar and EAFC rating / card tier (v2 since 2026-03-02) | yes | yes, 6 axes 1–99, `hasEafcSkills` | parity |
 | Skills editor (coach rates players) | yes | bottom-sheet editor, slider per EAFC attribute, overall on top (2026-10-25, emulator-tested) | parity |
