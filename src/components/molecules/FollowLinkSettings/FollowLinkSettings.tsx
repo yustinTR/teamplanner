@@ -77,24 +77,24 @@ export function FollowLinkSettings({ shareToken, onToggle, disabled }: FollowLin
               {copied ? <Check className="size-4" /> : <Copy className="size-4" />}
             </Button>
           </div>
-          <div className="flex gap-2">
+          <div className="flex flex-col gap-3 sm:flex-row">
             <Button variant="outline" className="flex-1" onClick={handleCopy}>
-              <Copy className="mr-2 size-4" />
+              <Copy className="size-4" />
               {copied ? "Gekopieerd!" : "Kopieer link"}
             </Button>
             <Button variant="outline" className="flex-1" onClick={handleShareWhatsApp}>
-              <Share2 className="mr-2 size-4" />
+              <Share2 className="size-4" />
               Deel via WhatsApp
             </Button>
           </div>
-          <div className="space-y-1.5 border-t pt-3">
+          <div className="space-y-2 border-t pt-4">
             <p className="text-sm font-medium">Op de website van je club</p>
             <p className="text-xs text-muted-foreground">
               Programma en uitslagen als blokje op de clubsite, altijd actueel. Zonder opstellingen of
               namen van spelers. Geef deze code aan de beheerder van de website.
             </p>
             <Button variant="outline" className="w-full" onClick={handleCopyEmbed}>
-              {embedCopied ? <Check className="mr-2 size-4" /> : <Code className="mr-2 size-4" />}
+              {embedCopied ? <Check className="size-4" /> : <Code className="size-4" />}
               {embedCopied ? "Code gekopieerd!" : "Kopieer code voor de website"}
             </Button>
           </div>

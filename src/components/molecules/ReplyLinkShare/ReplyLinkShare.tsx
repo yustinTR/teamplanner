@@ -63,7 +63,7 @@ export function ReplyLinkShare({ teamName, replyToken, source, compact, onReset,
       {!compact && (
         <p className="whitespace-pre-line rounded-lg bg-neutral-50 p-3 text-sm text-neutral-700">{previewText}</p>
       )}
-      <div className="flex gap-2">
+      <div className="flex flex-col gap-3 sm:flex-row">
         <Button className="flex-1 gap-2" onClick={handleShare}>
           <Share2 className="size-4" />
           Deel in de groepsapp
@@ -75,11 +75,11 @@ export function ReplyLinkShare({ teamName, replyToken, source, compact, onReset,
       </div>
       {onReset &&
         (confirmReset ? (
-          <div className="space-y-2 rounded-lg border border-border p-3">
+          <div className="space-y-3 rounded-lg border border-border p-4">
             <p className="text-sm text-neutral-700">
               De oude link werkt dan niet meer. Deel daarna de nieuwe link opnieuw.
             </p>
-            <div className="flex gap-2">
+            <div className="flex flex-col gap-3 sm:flex-row">
               <Button
                 variant="outline"
                 className="flex-1"
@@ -100,7 +100,7 @@ export function ReplyLinkShare({ teamName, replyToken, source, compact, onReset,
           <button
             type="button"
             onClick={() => setConfirmReset(true)}
-            className="min-h-[44px] text-sm font-medium text-primary-700 hover:underline"
+            className="-mx-1 min-h-[44px] px-1 text-sm font-medium text-primary-700 hover:underline"
           >
             Nieuwe link maken
           </button>

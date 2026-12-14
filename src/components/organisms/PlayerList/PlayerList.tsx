@@ -45,7 +45,7 @@ export function PlayerList() {
             <Sheet open={sheetOpen} onOpenChange={setSheetOpen}>
               <SheetTrigger asChild>
                 <Button>
-                  <Plus className="mr-2 size-4" />
+                  <Plus className="size-4" />
                   Speler toevoegen
                 </Button>
               </SheetTrigger>
@@ -84,7 +84,7 @@ export function PlayerList() {
           <Sheet open={sheetOpen} onOpenChange={setSheetOpen}>
             <SheetTrigger asChild>
               <Button size="sm">
-                <Plus className="mr-1 size-4" />
+                <Plus className="size-4" />
                 Toevoegen
               </Button>
             </SheetTrigger>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useAuthStore } from "@/stores/auth-store";
 import { Button } from "@/components/atoms/Button";
@@ -25,6 +25,11 @@ export default function ImportVoetbalNlPage() {
   const { currentTeam, isCoach } = useAuthStore();
 
   const [step, setStep] = useState<Step>("url");
+  // Reached from the new-team programme step: continue to inviting the squad.
+  const [isNewTeam, setIsNewTeam] = useState(false);
+  useEffect(() => {
+    setIsNewTeam(new URLSearchParams(window.location.search).get("nieuw") === "1");
+  }, []);
   const [teamUrl, setTeamUrl] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [isConfirming, setIsConfirming] = useState(false);
@@ -328,9 +333,9 @@ export default function ImportVoetbalNlPage() {
 
             <Button
               className="w-full"
-              onClick={() => router.push("/team/settings")}
+              onClick={() => router.push(isNewTeam ? "/team/delen?nieuw=1" : "/team/settings")}
             >
-              Terug naar instellingen
+              {isNewTeam ? "Volgende: je team uitnodigen" : "Terug naar instellingen"}
             </Button>
           </div>
         )}

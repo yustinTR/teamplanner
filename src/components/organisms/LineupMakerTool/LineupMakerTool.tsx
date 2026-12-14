@@ -207,12 +207,12 @@ export function LineupMakerTool({ initialNames = "", initialFormat = "senioren" 
             <div ref={cardRef}>{card}</div>
           </div>
 
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-col gap-3 sm:flex-row">
             <button
               type="button"
               disabled={isGenerating}
               onClick={() => cardRef.current && share(cardRef.current, "opstelling", "tool_share_image")}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-primary-600 px-5 text-sm font-semibold text-white hover:bg-primary-700 disabled:opacity-60"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-primary-600 px-5 text-sm font-semibold text-white hover:bg-primary-700 disabled:opacity-60"
             >
               <Share2 className="size-4" />
               {isGenerating ? "Afbeelding maken…" : "Deel als afbeelding"}
@@ -220,7 +220,7 @@ export function LineupMakerTool({ initialNames = "", initialFormat = "senioren" 
             <button
               type="button"
               onClick={handleCopy}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-neutral-300 bg-white px-5 text-sm font-semibold text-neutral-800 hover:bg-neutral-50"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-neutral-300 bg-white px-5 text-sm font-semibold text-neutral-800 hover:bg-neutral-50"
             >
               <Copy className="size-4" />
               {copied ? "Gekopieerd" : "Kopieer als tekst"}

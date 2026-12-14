@@ -30,7 +30,7 @@ export function SubstitutionPlan({ plan }: SubstitutionPlanProps) {
 
       {/* Player minutes overview */}
       <div>
-        <h4 className="mb-2 text-sm font-medium text-muted-foreground">
+        <h4 className="mb-3 text-sm font-medium text-muted-foreground">
           Speelminuten
         </h4>
         <div className="space-y-3">

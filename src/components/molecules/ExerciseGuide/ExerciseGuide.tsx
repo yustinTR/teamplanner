@@ -49,14 +49,14 @@ export function ExerciseGuide({ guide }: ExerciseGuideProps) {
 
       <section className="grid gap-3 sm:grid-cols-2">
         <div className="rounded-xl bg-neutral-50 p-4">
-          <h2 className="mb-1 flex items-center gap-1.5 text-sm font-semibold text-neutral-700">
+          <h2 className="mb-2 flex items-center gap-1.5 text-sm font-semibold text-neutral-700">
             <ArrowDown className="size-4" />
             Makkelijker maken
           </h2>
           <p className="text-sm leading-relaxed text-neutral-600">{guide.easier}</p>
         </div>
         <div className="rounded-xl bg-neutral-50 p-4">
-          <h2 className="mb-1 flex items-center gap-1.5 text-sm font-semibold text-neutral-700">
+          <h2 className="mb-2 flex items-center gap-1.5 text-sm font-semibold text-neutral-700">
             <ArrowUp className="size-4" />
             Moeilijker maken
           </h2>

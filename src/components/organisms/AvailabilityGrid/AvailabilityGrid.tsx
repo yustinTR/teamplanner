@@ -98,7 +98,7 @@ export function AvailabilityGrid({ matchId, reminder }: AvailabilityGridProps) {
 
       {matchPlayers && matchPlayers.length > 0 && (
         <div>
-          <h3 className="mb-1 text-sm font-medium text-muted-foreground">
+          <h3 className="mb-2 text-sm font-medium text-muted-foreground">
             Leen-spelers ({matchPlayers.length})
           </h3>
           <div className="divide-y">
@@ -121,7 +121,7 @@ export function AvailabilityGrid({ matchId, reminder }: AvailabilityGridProps) {
 
         return (
           <div key={group}>
-            <h3 className="mb-1 text-sm font-medium text-muted-foreground">
+            <h3 className="mb-2 text-sm font-medium text-muted-foreground">
               {sectionLabels[group]} ({groupPlayers.length})
             </h3>
             <div className="divide-y">

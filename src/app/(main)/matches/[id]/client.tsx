@@ -9,6 +9,7 @@ import { useAuthStore } from "@/stores/auth-store";
 import { Button } from "@/components/atoms/Button";
 import { Input } from "@/components/atoms/Input";
 import { Spinner } from "@/components/atoms/Spinner";
+import { SectionHeading } from "@/components/atoms/SectionHeading";
 import { MatchStatusBadge } from "@/components/molecules/MatchStatusBadge";
 import { MatchScore } from "@/components/molecules/MatchScore";
 import { MatchForm } from "@/components/molecules/MatchForm";
@@ -107,7 +108,7 @@ export function MatchDetailClient({ matchId }: MatchDetailClientProps) {
       <div className="bg-gradient-to-br from-primary-800 via-primary-700 to-primary-600 px-4 pb-8 pt-4 text-white">
         <button
           onClick={() => router.back()}
-          className="mb-3 flex items-center gap-1 text-sm text-white/70 hover:text-white"
+          className="-ml-1 mb-1 flex min-h-[44px] items-center gap-1 px-1 text-sm text-white/70 hover:text-white"
         >
           <ArrowLeft className="size-4" />
           Terug
@@ -132,7 +133,8 @@ export function MatchDetailClient({ matchId }: MatchDetailClientProps) {
             {isCoach && (
               <button
                 onClick={() => { setScoreHome(match.score_home ?? 0); setScoreAway(match.score_away ?? 0); setCompleteOpen(true); }}
-                className="rounded-full p-1 text-white/60 hover:bg-white/10 hover:text-white"
+                aria-label="Score aanpassen"
+                className="flex size-11 items-center justify-center rounded-full text-white/60 hover:bg-white/10 hover:text-white"
               >
                 <Pencil className="size-3.5" />
               </button>
@@ -184,15 +186,17 @@ export function MatchDetailClient({ matchId }: MatchDetailClientProps) {
         )}
 
         <div className="rounded-xl bg-white p-4 shadow-md">
-          <div className="mb-3 flex items-center justify-between">
-            <h2 className="text-lg font-semibold">Beschikbaarheid</h2>
-            <Link href={`/matches/${match.id}/lineup`}>
-              <Button variant="ghost" size="sm" className="gap-1">
-                <ClipboardList className="size-4" />
-                Opstelling
+          <SectionHeading
+            title="Beschikbaarheid"
+            action={
+              <Button variant="ghost" size="sm" className="gap-1" asChild>
+                <Link href={`/matches/${match.id}/lineup`}>
+                  <ClipboardList className="size-4" />
+                  Opstelling
+                </Link>
               </Button>
-            </Link>
-          </div>
+            }
+          />
           <AvailabilityGrid
             matchId={match.id}
             reminder={
@@ -205,7 +209,7 @@ export function MatchDetailClient({ matchId }: MatchDetailClientProps) {
 
         {isCoach && match.status === "upcoming" && new Date(match.match_date) < new Date() && (
           <div className="rounded-xl bg-white p-4 shadow-md">
-            <p className="mb-3 text-sm text-muted-foreground">
+            <p className="mb-4 text-sm text-muted-foreground">
               Deze wedstrijd is al geweest. Vul de score in om hem af te ronden.
             </p>
             <Button className="w-full gap-2" onClick={() => { setScoreHome(0); setScoreAway(0); setCompleteOpen(true); }}>
@@ -222,17 +226,15 @@ export function MatchDetailClient({ matchId }: MatchDetailClientProps) {
               title="Statistieken invullen"
               description="Vul doelpunten en assists in bij de wedstrijdstatistieken om spelerdata op te bouwen."
             />
-            <h2 className="mb-3 text-lg font-semibold">
-              Wedstrijdstatistieken
-            </h2>
+            <SectionHeading title="Wedstrijdstatistieken" />
             <MatchStatsEditor matchId={match.id} />
           </div>
         )}
 
         {match.status === "completed" && (
           <div className="rounded-xl bg-white p-4 shadow-md">
-            <h2 className="mb-3 text-lg font-semibold">Verslag delen</h2>
-            <div className="flex gap-2">
+            <SectionHeading title="Verslag delen" />
+            <div className="flex flex-col gap-3 sm:flex-row">
               <Button
                 variant="outline"
                 className="flex-1 gap-2"
@@ -285,9 +287,9 @@ export function MatchDetailClient({ matchId }: MatchDetailClientProps) {
         {/* Leen-spelers section */}
         {match.status === "upcoming" && (
           <div className="rounded-xl bg-white p-4 shadow-md">
-            <div className="mb-3 flex items-center justify-between">
-              <h2 className="text-lg font-semibold">Leen-spelers</h2>
-              {isCoach && (
+            <SectionHeading
+              title="Leen-spelers"
+              action={isCoach && (
                 <Sheet open={leenOpen} onOpenChange={setLeenOpen}>
                   <SheetTrigger asChild>
                     <Button variant="ghost" size="sm" className="gap-1">
@@ -314,7 +316,7 @@ export function MatchDetailClient({ matchId }: MatchDetailClientProps) {
                   </SheetContent>
                 </Sheet>
               )}
-            </div>
+            />
             {matchPlayers && matchPlayers.length > 0 ? (
               <div className="space-y-2">
                 {matchPlayers.map((mp) => (
@@ -337,7 +339,7 @@ export function MatchDetailClient({ matchId }: MatchDetailClientProps) {
         )}
 
         {isCoach && match.status === "upcoming" && (
-          <div className="flex gap-2">
+          <div className="flex gap-3">
             <Sheet open={editOpen} onOpenChange={setEditOpen}>
               <SheetTrigger asChild>
                 <Button variant="outline" className="flex-1 gap-2">

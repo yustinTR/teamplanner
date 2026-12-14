@@ -198,14 +198,14 @@ export function SubstitutionPlanEditor({
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between gap-3">
         <h3 className="text-sm font-semibold">
           Wisselschema ({config.label} &middot; {totalMinutes} min)
         </h3>
         <div className="flex gap-1">
           {substitutionPlan && (
             <Button variant="ghost" size="sm" onClick={handlePrint}>
-              <Printer className="mr-1 size-4" />
+              <Printer className="size-4" />
               Print
             </Button>
           )}
@@ -238,7 +238,7 @@ export function SubstitutionPlanEditor({
 
       {substitutionPlan && substitutionPlan.playerMinutes.length > 0 && (
         <div>
-          <h4 className="mb-2 text-sm font-medium text-muted-foreground">
+          <h4 className="mb-3 text-sm font-medium text-muted-foreground">
             Speelminuten
           </h4>
           <div className="space-y-3">

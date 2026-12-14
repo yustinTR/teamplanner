@@ -101,7 +101,7 @@ export default function ProfilePage() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                 />
-                <div className="flex gap-2">
+                <div className="flex gap-3">
                   <Button size="sm" onClick={handleSaveName} disabled={saving}>
                     {saving ? "Opslaan..." : "Opslaan"}
                   </Button>

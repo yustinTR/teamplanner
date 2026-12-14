@@ -99,7 +99,7 @@ export function MatchList() {
             <Sheet open={sheetOpen} onOpenChange={setSheetOpen}>
               <SheetTrigger asChild>
                 <Button>
-                  <Plus className="mr-2 size-4" />
+                  <Plus className="size-4" />
                   Wedstrijd toevoegen
                 </Button>
               </SheetTrigger>
@@ -162,7 +162,7 @@ export function MatchList() {
   function renderMatchGroups(groups: [string, Match[]][]) {
     return groups.map(([month, monthMatches]) => (
       <div key={month} className="mb-6">
-        <h2 className="mb-2 text-sm font-medium capitalize text-muted-foreground">
+        <h2 className="mb-3 text-sm font-medium capitalize text-muted-foreground">
           {month}
         </h2>
         <AnimatedList className="space-y-2">
@@ -240,7 +240,7 @@ export function MatchList() {
             <Sheet open={sheetOpen} onOpenChange={setSheetOpen}>
               <SheetTrigger asChild>
                 <Button size="sm">
-                  <Plus className="mr-1 size-4" />
+                  <Plus className="size-4" />
                   Toevoegen
                 </Button>
               </SheetTrigger>

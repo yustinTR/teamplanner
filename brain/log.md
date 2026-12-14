@@ -236,3 +236,7 @@ Two editorial exercise pages built on develop for the training queries the Decem
 ## [2026-12-14] refactor | Usage reading in GA4
 Pages touched: [[onboarding-and-conversion]]
 First GA4 reading with the new events: search brings nearly all visitors, the programme step gets new teams to add matches, but the reply link has been shared once and never opened, and answers are still coach-entered.
+
+## [2026-12-14] refactor | Invite step after the programme
+Pages touched: [[onboarding-and-conversion]], [[web-android-parity]]
+New teams paste their squad and share the reply link right after adding matches. Built on develop; the release was waiting for Yustin's go-ahead when this was written. Android owes the same.

@@ -78,7 +78,7 @@ export function ImportPreview({
       {/* Matches */}
       {matches.length > 0 && (
         <div>
-          <h3 className="mb-2 text-sm font-medium">
+          <h3 className="mb-3 text-sm font-medium">
             Wedstrijden ({selectedMatches.size}/{matches.length})
           </h3>
           <div className="space-y-2">
@@ -111,7 +111,7 @@ export function ImportPreview({
       {/* Players */}
       {players.length > 0 && (
         <div>
-          <h3 className="mb-2 text-sm font-medium">
+          <h3 className="mb-3 text-sm font-medium">
             Spelers ({selectedPlayers.size}/{players.length})
           </h3>
           <div className="space-y-2">

@@ -21,7 +21,7 @@ export function MyAvailability({ matchId }: MyAvailabilityProps) {
 
   return (
     <div>
-      <h2 className="mb-2 text-sm font-medium">Jouw beschikbaarheid</h2>
+      <h2 className="mb-3 text-sm font-medium">Jouw beschikbaarheid</h2>
       <AvailabilityToggle
         value={myStatus}
         onChange={(status) =>

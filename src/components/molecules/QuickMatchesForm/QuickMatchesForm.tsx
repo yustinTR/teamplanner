@@ -144,7 +144,7 @@ export function QuickMatchesForm({ onSubmit, initialRows = 3 }: QuickMatchesForm
       </div>
 
       <Button type="submit" className="w-full" disabled={saving}>
-        {saving && <Loader2 className="mr-2 size-4 animate-spin" />}
+        {saving && <Loader2 className="size-4 animate-spin" />}
         {complete.length > 1
           ? `${complete.length} wedstrijden opslaan`
           : complete.length === 1

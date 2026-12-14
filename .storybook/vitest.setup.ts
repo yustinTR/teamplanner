@@ -78,6 +78,7 @@ vi.mock("@/hooks/use-players", async () => {
     usePlayers: () => ({ data: MOCK_PLAYERS, isLoading: false, isError: false, error: null }),
     usePlayer: () => ({ data: MOCK_PLAYERS[0], isLoading: false, isError: false, error: null }),
     useCreatePlayer: () => noopMutation,
+    useCreatePlayers: () => noopMutation,
     useUpdatePlayer: () => noopMutation,
     useDeactivatePlayer: () => noopMutation,
   };

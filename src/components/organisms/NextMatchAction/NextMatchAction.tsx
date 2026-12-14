@@ -76,7 +76,7 @@ export function NextMatchAction({ now }: NextMatchActionProps) {
     return (
       <NextMatchCard {...card} answered={ready ? answered : undefined} total={ready ? squad.length : undefined}>
         {ready && squad.length > 0 && answered === 0 && currentTeam.reply_token ? (
-          <div className="space-y-2">
+          <div className="space-y-3">
             <p className="text-sm text-muted-foreground">
               Nog niemand heeft gereageerd. Zet de reageerlink in de groepsapp: reageren kan zonder account.
             </p>
@@ -107,7 +107,7 @@ export function NextMatchAction({ now }: NextMatchActionProps) {
 
   return (
     <NextMatchCard {...card}>
-      <div className="space-y-2">
+      <div className="space-y-3">
         <p className="text-sm text-neutral-700">{mine ? "Jouw reactie" : "Ben je erbij?"}</p>
         <AvailabilityToggle
           value={mine}
