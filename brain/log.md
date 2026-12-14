@@ -232,3 +232,7 @@ Clicks in 28 days 204 against 44, impressions 17.1K, position 12.0. Indexing don
 ## [2026-12-14] refactor | Theme pages for thuis and positiespel
 Pages touched: [[growth-and-seo]]
 Two editorial exercise pages built on develop for the training queries the December SEO check found without a page; the release was waiting for Yustin's go-ahead when this was written.
+
+## [2026-12-14] refactor | Usage reading in GA4
+Pages touched: [[onboarding-and-conversion]]
+First GA4 reading with the new events: search brings nearly all visitors, the programme step gets new teams to add matches, but the reply link has been shared once and never opened, and answers are still coach-entered.

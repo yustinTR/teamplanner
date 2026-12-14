@@ -46,3 +46,6 @@ The funnel is: search or shared link → landing page → register → create te
 
 - Registration-to-first-availability conversion: what is it?
 - Real coach quotes for the social-proof band: are there any yet?
+
+- **Usage reading 2026-12-14 (GA4, 16 Nov to 13 Dec, plus database)**: 222 users, 293 sessions, 76% from organic search and 23% direct; no referral or social traffic at all. 13 `sign_up` and 10 `create_team` in GA (database: 14 accounts, 3 unconfirmed, 11 new teams). The reply link is not used: one `reply_link_share` and no `reply_page_view` or `reply_answer`, while the reply page does load the container. The 193 `set_availability` events come from 10 users (about 19 each), so answers are still entered by coaches; 65 of the 73 players who answered since 3 Dec have no account. The programme step works on a small base: since 9 Dec 4 new teams, 3 of them with matches (before, 11 of 37 teams never had one); `programme_step_view` 4, `programme_import_click` 3, `programme_skip` 1. Only 2 teams have an upcoming match, which the winter break may explain. Lineups: `save_lineup` 33 from 4 users, `share_lineup` 7 from 2.
+
