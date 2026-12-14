@@ -7,6 +7,8 @@ import { ChevronRight, Download } from "lucide-react";
 import { useAuthStore } from "@/stores/auth-store";
 import { useCreateMatches } from "@/hooks/use-matches";
 import { Spinner } from "@/components/atoms/Spinner";
+import { SectionHeading } from "@/components/atoms/SectionHeading";
+import { AppPageTemplate } from "@/components/templates/AppPageTemplate";
 import { QuickMatchesForm } from "@/components/molecules/QuickMatchesForm";
 import { toMatchInserts } from "@/lib/quick-matches";
 import { trackEvent } from "@/lib/gtm";
@@ -39,16 +41,12 @@ function ProgrammeStep() {
   }
 
   return (
-    <div>
-      <div className="bg-gradient-to-r from-primary-800 to-primary-600 px-4 pb-6 pt-5 text-white">
-        {isNewTeam && <p className="text-sm font-medium text-white/70">Team aangemaakt · stap 2</p>}
-        <h1 className="text-2xl font-bold">Zet je programma erin</h1>
-        <p className="mt-1 text-sm text-white/80">
-          Met wedstrijden in de app kan je team doorgeven wie erbij is en maak jij de opstelling.
-        </p>
-      </div>
-
-      <div className="mx-auto max-w-sm space-y-4 px-4 py-4">
+    <AppPageTemplate
+      eyebrow={isNewTeam ? "Team aangemaakt · stap 2" : undefined}
+      title="Zet je programma erin"
+      subtitle="Met wedstrijden in de app kan je team doorgeven wie erbij is en maak jij de opstelling."
+    >
+      <div className="mx-auto max-w-sm space-y-4">
         <Link
           href={isNewTeam ? "/team/settings/import?nieuw=1" : "/team/settings/import"}
           onClick={() => trackEvent("programme_import_click")}
@@ -67,12 +65,11 @@ function ProgrammeStep() {
         </Link>
 
         <section aria-labelledby="programme-manual" className="rounded-xl bg-white p-4 shadow-md">
-          <h2 id="programme-manual" className="font-semibold text-neutral-900">
-            Of vul ze zelf in
-          </h2>
-          <p className="mb-3 mt-0.5 text-sm text-muted-foreground">
-            Plaats en verzameltijd kun je later per wedstrijd aanvullen.
-          </p>
+          <SectionHeading
+            id="programme-manual"
+            title="Of vul ze zelf in"
+            description="Plaats en verzameltijd kun je later per wedstrijd aanvullen."
+          />
           <QuickMatchesForm
             onSubmit={async (rows) => {
               await createMatches.mutateAsync(toMatchInserts(currentTeam.id, rows));
@@ -90,7 +87,7 @@ function ProgrammeStep() {
           Later doen
         </Link>
       </div>
-    </div>
+    </AppPageTemplate>
   );
 }
 

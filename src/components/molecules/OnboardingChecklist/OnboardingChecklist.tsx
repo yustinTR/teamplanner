@@ -70,30 +70,30 @@ export function OnboardingChecklist() {
 
   return (
     <div className="rounded-xl border border-primary-200 bg-primary-50 p-4 shadow-sm">
-      <div className="mb-3 flex items-start justify-between">
+      <div className="-mr-2 -mt-2 mb-1 flex items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           <Rocket className="size-5 text-primary-600" />
           <h3 className="font-semibold text-primary-900">Aan de slag</h3>
         </div>
         <button
           onClick={handleDismiss}
-          className="rounded-md p-1 text-primary-400 hover:bg-primary-100 hover:text-primary-600"
+          className="flex size-11 shrink-0 items-center justify-center rounded-md text-primary-400 hover:bg-primary-100 hover:text-primary-600"
           aria-label="Sluiten"
         >
           <X className="size-4" />
         </button>
       </div>
 
-      <p className="mb-3 text-sm text-primary-700">
+      <p className="mb-4 text-sm text-primary-700">
         {completedCount} van {steps.length} stappen voltooid
       </p>
 
-      <div className="space-y-2">
+      <div className="-mx-2 space-y-1">
         {steps.map((step) => (
           <Link
             key={step.label}
             href={step.href}
-            className="flex items-center gap-3 rounded-lg p-2 transition-colors hover:bg-primary-100"
+            className="flex min-h-[44px] items-center gap-3 rounded-lg px-2 py-2 transition-colors hover:bg-primary-100"
           >
             {step.completed ? (
               <Check className="size-5 text-success-600" />
