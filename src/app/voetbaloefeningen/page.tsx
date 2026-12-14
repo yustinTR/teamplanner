@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Breadcrumbs } from "@/components/molecules/Breadcrumbs";
 import { ExerciseCard } from "@/components/molecules/ExerciseCard";
 import { EXERCISE_CATEGORY_LABELS } from "@/lib/constants";
+import { EXERCISE_THEMES, themePath } from "@/lib/exercise-themes";
 import {
   AGE_GROUPS,
   EXERCISES_BASE_PATH,
@@ -71,6 +72,15 @@ export default async function ExercisesHubPage() {
           <nav aria-label="Per thema" className="mt-6">
             <h2 className="text-sm font-semibold text-neutral-700">Per thema</h2>
             <div className="mt-2 flex flex-wrap gap-2">
+              {EXERCISE_THEMES.map((t) => (
+                <Link
+                  key={t.slug}
+                  href={themePath(t.slug)}
+                  className="inline-flex min-h-[44px] items-center rounded-full border border-neutral-200 px-4 text-sm font-medium text-neutral-700 hover:border-primary-300 hover:text-primary-700"
+                >
+                  {t.label}
+                </Link>
+              ))}
               {groups.map(([category, list]) => (
                 <a
                   key={category}

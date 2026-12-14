@@ -1,4 +1,5 @@
 import { FORMAT_PAGES } from "@/lib/format-pages";
+import { EXERCISE_THEMES, themePath } from "@/lib/exercise-themes";
 import type { MetadataRoute } from "next";
 import { blogPosts } from "@/lib/blog";
 import {
@@ -71,6 +72,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...AGE_GROUPS.map((g) => ({
       url: `${siteUrl}${EXERCISES_BASE_PATH}/leeftijd/${g.slug}`,
       lastModified: "2026-11-09",
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
+    ...EXERCISE_THEMES.map((t) => ({
+      url: `${siteUrl}${themePath(t.slug)}`,
+      lastModified: "2026-12-14",
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),

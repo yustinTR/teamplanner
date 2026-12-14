@@ -339,6 +339,7 @@ export const blogPosts: BlogPost[] = [
           "Hooghouden: begin met bal laten stuiten, hooghouden, stuiten. Voor de jongste spelers is tien keer achter elkaar al een mooi doel.",
           "Slalom tussen spullen: zet vijf flessen of schoenen op een rij en dribbel er met binnen- en buitenkant voet tussendoor. Zo traint een speler in de tuin of op de stoep wat ook op het veld terugkomt.",
         ],
+        links: [{ label: "Tien voetbaloefeningen voor thuis", href: "/voetbaloefeningen/thema/thuis" }],
       },
       {
         heading: "Een bibliotheek met 79 oefeningen",
@@ -349,6 +350,7 @@ export const blogPosts: BlogPost[] = [
         ],
         links: [
           { label: "Alle 79 voetbaloefeningen bekijken", href: "/voetbaloefeningen" },
+          { label: "Positiespel oefeningen", href: "/voetbaloefeningen/thema/positiespel" },
           { label: "Oefeningen voor JO8 en JO9", href: "/voetbaloefeningen/leeftijd/jo8-jo9" },
           { label: "Oefeningen voor JO10", href: "/voetbaloefeningen/leeftijd/jo10" },
           { label: "Oefeningen voor JO11 en JO12", href: "/voetbaloefeningen/leeftijd/jo11-jo12" },

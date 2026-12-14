@@ -8,6 +8,7 @@ import { ExerciseGuide } from "@/components/molecules/ExerciseGuide";
 import { FaqList } from "@/components/molecules/FaqList";
 import { ExerciseSignupCta } from "@/components/molecules/ExerciseSignupCta";
 import { EXERCISE_CATEGORY_LABELS } from "@/lib/constants";
+import { themePath, themesForExercise } from "@/lib/exercise-themes";
 import { getExerciseGuide } from "@/lib/exercise-guides";
 import {
   AGE_GROUPS,
@@ -66,6 +67,7 @@ export default async function PublicExercisePage({ params }: ExercisePageProps) 
   const related = relatedExercises(exercises, exercise);
   const guide = getExerciseGuide(slug);
   const ageGroups = AGE_GROUPS.filter((g) => exercise.team_types?.includes(g.teamType));
+  const themes = themesForExercise(exercise);
 
   return (
     <div className="min-h-screen bg-white">
@@ -105,6 +107,24 @@ export default async function PublicExercisePage({ params }: ExercisePageProps) 
                       className="inline-flex min-h-[44px] items-center rounded-full border border-neutral-200 px-4 text-sm font-medium text-neutral-700 hover:border-primary-600 hover:text-primary-700"
                     >
                       {g.label === "senioren" ? "Senioren" : g.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
+
+          {themes.length > 0 && (
+            <nav aria-label="Oefeningen per thema" className="mt-6">
+              <h2 className="text-sm font-semibold text-neutral-700">Meer oefeningen per thema</h2>
+              <ul className="mt-2 flex flex-wrap gap-2">
+                {themes.map((t) => (
+                  <li key={t.slug}>
+                    <Link
+                      href={themePath(t.slug)}
+                      className="inline-flex min-h-[44px] items-center rounded-full border border-neutral-200 px-4 text-sm font-medium text-neutral-700 hover:border-primary-600 hover:text-primary-700"
+                    >
+                      {t.label}
                     </Link>
                   </li>
                 ))}
