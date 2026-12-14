@@ -200,7 +200,7 @@ export function MatchForm({
                 className="shrink-0"
               >
                 {calculatingTravel ? (
-                  <Loader2 className="mr-1 size-4 animate-spin" />
+                  <Loader2 className="size-4 animate-spin" />
                 ) : null}
                 {calculatingTravel ? "Berekenen..." : "Bereken"}
               </Button>

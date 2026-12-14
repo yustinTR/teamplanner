@@ -75,7 +75,7 @@ export function EventAttendanceGrid({ eventId }: EventAttendanceGridProps) {
 
         return (
           <div key={group}>
-            <h3 className="mb-1 text-sm font-medium text-muted-foreground">
+            <h3 className="mb-2 text-sm font-medium text-muted-foreground">
               {sectionLabels[group]} ({groupPlayers.length})
             </h3>
             <div className="divide-y">

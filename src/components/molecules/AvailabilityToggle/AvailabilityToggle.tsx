@@ -54,7 +54,9 @@ export function AvailabilityToggle({ value, onChange, disabled, showLabels }: Av
             animate={isActive ? { scale: [1, 1.05, 1] } : {}}
             transition={isActive ? { scale: { duration: 0.3, ease: "easeInOut" } } : spring.snappy}
             className={cn(
-              "flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-lg border px-3 py-2 text-sm font-medium transition-colors",
+              "flex min-h-[44px] min-w-0 flex-1 items-center justify-center gap-1.5 rounded-lg border px-3 py-2 text-sm font-medium transition-colors",
+              // With labels on a phone, put the icon above the label so three buttons fit side by side.
+              showLabels && "flex-col gap-0.5 px-1 text-xs sm:flex-row sm:gap-1.5 sm:px-3 sm:text-sm",
               isActive
                 ? option.activeClass
                 : "border-border text-muted-foreground hover:bg-accent/50",

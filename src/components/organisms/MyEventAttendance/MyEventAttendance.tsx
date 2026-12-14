@@ -21,7 +21,7 @@ export function MyEventAttendance({ eventId }: MyEventAttendanceProps) {
 
   return (
     <div>
-      <h2 className="mb-2 text-sm font-medium">Jouw aanwezigheid</h2>
+      <h2 className="mb-3 text-sm font-medium">Jouw aanwezigheid</h2>
       <AttendanceToggle
         value={myStatus}
         onChange={(status) =>

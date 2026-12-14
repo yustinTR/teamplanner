@@ -23,7 +23,7 @@ export default function LineupPage({ params }: LineupPageProps) {
     <div className="p-4">
       <button
         onClick={() => router.back()}
-        className="mb-4 flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
+        className="-ml-1 mb-2 flex min-h-[44px] items-center gap-1 px-1 text-sm text-muted-foreground hover:text-foreground"
       >
         <ArrowLeft className="size-4" />
         Terug

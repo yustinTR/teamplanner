@@ -392,7 +392,7 @@ function LineupFieldEditor({
 
         {/* Bench */}
         <BenchDropZone>
-          <h3 className="mb-2 text-sm font-medium text-muted-foreground">
+          <h3 className="mb-3 text-sm font-medium text-muted-foreground">
             Bank ({benchPlayers.length})
           </h3>
           <div className="grid grid-cols-2 gap-2">
@@ -412,7 +412,7 @@ function LineupFieldEditor({
         {/* Substitute suggestions */}
         {substitutes.length > 0 && (
           <div>
-            <h3 className="mb-2 text-sm font-medium text-muted-foreground">
+            <h3 className="mb-3 text-sm font-medium text-muted-foreground">
               Wissels ({substitutes.length})
             </h3>
             <div className="grid grid-cols-1 gap-2">
@@ -473,13 +473,13 @@ function LineupFieldEditor({
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={spring.bouncy}
-            className="space-y-2"
+            className="space-y-3"
           >
             <p className="text-center text-sm text-muted-foreground">
               Opstelling opgeslagen. Sleep spelers om te wijzigen.
             </p>
             {matchOpponent && (
-              <div className="flex gap-2">
+              <div className="flex flex-col gap-3 sm:flex-row">
                 <Button
                   variant="outline"
                   className="flex-1 gap-2"

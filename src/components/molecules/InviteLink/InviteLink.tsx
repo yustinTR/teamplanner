@@ -29,18 +29,18 @@ export function InviteLink({ inviteCode }: InviteLinkProps) {
     <div className="space-y-3">
       <div className="flex gap-2">
         <Input value={url} readOnly className="text-sm" />
-        <Button variant="outline" size="icon" onClick={handleCopy}>
+        <Button variant="outline" size="icon" onClick={handleCopy} aria-label="Kopieer link">
           {copied ? <Check className="size-4" /> : <Copy className="size-4" />}
         </Button>
       </div>
 
-      <div className="flex gap-2">
+      <div className="flex flex-col gap-3 sm:flex-row">
         <Button variant="outline" className="flex-1" onClick={handleCopy}>
-          <Copy className="mr-2 size-4" />
+          <Copy className="size-4" />
           {copied ? "Gekopieerd!" : "Kopieer link"}
         </Button>
         <Button variant="outline" className="flex-1" onClick={handleShareWhatsApp}>
-          <Share2 className="mr-2 size-4" />
+          <Share2 className="size-4" />
           Deel via WhatsApp
         </Button>
       </div>

@@ -185,7 +185,7 @@ export function PlayerDetail({ playerId }: PlayerDetailProps) {
               <Sheet open={skillsOpen} onOpenChange={setSkillsOpen}>
                 <SheetTrigger asChild>
                   <Button variant="ghost" size="sm">
-                    <Pencil className="mr-1 size-3.5" />
+                    <Pencil className="size-3.5" />
                     {playerHasSkills ? "Bewerken" : "Beoordelen"}
                   </Button>
                 </SheetTrigger>
@@ -261,7 +261,7 @@ export function PlayerDetail({ playerId }: PlayerDetailProps) {
           <Sheet open={editOpen} onOpenChange={setEditOpen}>
             <SheetTrigger asChild>
               <Button variant="outline" className="flex-1">
-                <Pencil className="mr-2 size-4" />
+                <Pencil className="size-4" />
                 Bewerken
               </Button>
             </SheetTrigger>
@@ -291,7 +291,7 @@ export function PlayerDetail({ playerId }: PlayerDetailProps) {
           <Dialog open={deleteOpen} onOpenChange={setDeleteOpen}>
             <DialogTrigger asChild>
               <Button variant="destructive">
-                <UserMinus className="mr-2 size-4" />
+                <UserMinus className="size-4" />
                 Deactiveren
               </Button>
             </DialogTrigger>

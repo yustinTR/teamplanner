@@ -61,3 +61,12 @@ export const Disabled: Story = {
     disabled: true,
   },
 };
+
+/** Labels on a phone too, as on the dashboard: icon above the label below `sm`. */
+export const WithLabels: Story = {
+  args: {
+    value: "available",
+    onChange: () => {},
+    showLabels: true,
+  },
+};

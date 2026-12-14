@@ -124,9 +124,9 @@ export function LineupView({ matchId, matchOpponent, matchDate }: LineupViewProp
 
   return (
     <div className="space-y-2">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
         <p className="text-sm text-muted-foreground">Formatie: {formation}</p>
-        <div className="flex gap-1">
+        <div className="flex flex-wrap gap-2">
           <Button
             variant="ghost"
             size="sm"
