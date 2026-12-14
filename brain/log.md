@@ -224,3 +224,7 @@ Released to production after Yustin's go-ahead. The GTM import for its four even
 ## [2026-12-09] refactor | GTM version 8
 
 GTM import with the programme-step events (`create_matches_bulk`, `programme_step_view`, `programme_import_click`, `programme_skip`) merged (only the "App events (GA4)" trigger changed) and published as container version 8 at Yustin's request. The live container script contains all four names.
+
+## [2026-12-14] refactor | SEO check
+Pages touched: [[growth-and-seo]]
+Clicks in 28 days 204 against 44, impressions 17.1K, position 12.0. Indexing done (124); the gap is the training queries without a page of their own (thuis, positiespel) and two pages still sharing "opstelling maken" at positions 8 to 9.
