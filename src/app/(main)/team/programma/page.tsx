@@ -50,7 +50,7 @@ function ProgrammeStep() {
 
       <div className="mx-auto max-w-sm space-y-4 px-4 py-4">
         <Link
-          href="/team/settings/import"
+          href={isNewTeam ? "/team/settings/import?nieuw=1" : "/team/settings/import"}
           onClick={() => trackEvent("programme_import_click")}
           className="flex items-center gap-3 rounded-xl bg-white p-4 shadow-md transition-shadow hover:shadow-lg"
         >
@@ -76,7 +76,8 @@ function ProgrammeStep() {
           <QuickMatchesForm
             onSubmit={async (rows) => {
               await createMatches.mutateAsync(toMatchInserts(currentTeam.id, rows));
-              router.push("/dashboard");
+              // A new team goes on to inviting the squad; otherwise back to the overview.
+              router.push(isNewTeam ? "/team/delen?nieuw=1" : "/dashboard");
             }}
           />
         </section>

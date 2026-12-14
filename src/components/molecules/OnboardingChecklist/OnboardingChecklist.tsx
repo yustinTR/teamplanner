@@ -52,7 +52,7 @@ export function OnboardingChecklist() {
     },
     {
       label: "Reageerlink delen in de groepsapp",
-      href: "/team/settings#reageerlink",
+      href: "/team/delen",
       // Done once the coach shared a link, or a teammate already joined.
       completed: inviteShared || (players ?? []).some((p) => p.user_id && p.user_id !== currentTeam.created_by),
     },

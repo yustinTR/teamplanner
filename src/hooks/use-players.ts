@@ -3,6 +3,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createClient } from "@/lib/supabase/client";
 import type { PlayerInsert, PlayerUpdate } from "@/types";
+import { trackEvent } from "@/lib/gtm";
 
 export function usePlayers(teamId: string | undefined) {
   const supabase = createClient();
@@ -57,6 +58,27 @@ export function useCreatePlayer() {
     },
     onSuccess: (data) => {
       queryClient.invalidateQueries({ queryKey: ["players", data.team_id] });
+    },
+  });
+}
+
+/** Adds several players by name at once, e.g. a list pasted from the team chat. */
+export function useCreatePlayers() {
+  const supabase = createClient();
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async ({ teamId, names }: { teamId: string; names: string[] }) => {
+      const { data, error } = await supabase
+        .from("players")
+        .insert(names.map((name) => ({ team_id: teamId, name })))
+        .select();
+      if (error) throw error;
+      return data;
+    },
+    onSuccess: (_data, { teamId, names }) => {
+      trackEvent("add_players_bulk", { players: String(names.length) });
+      queryClient.invalidateQueries({ queryKey: ["players", teamId] });
     },
   });
 }
