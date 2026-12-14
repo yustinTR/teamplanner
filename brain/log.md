@@ -240,3 +240,7 @@ First GA4 reading with the new events: search brings nearly all visitors, the pr
 ## [2026-12-14] refactor | Invite step after the programme
 Pages touched: [[onboarding-and-conversion]], [[web-android-parity]]
 New teams paste their squad and share the reply link right after adding matches. Built on develop; the release was waiting for Yustin's go-ahead when this was written. Android owes the same.
+
+## [2026-12-14] refactor | GTM version 9
+
+GTM import with the invite-step events (`share_step_view`, `share_step_skip`, `add_players_bulk`) merged (only the "App events (GA4)" trigger changed) and published as container version 9 at Yustin's request. The live container script contains all three names.
