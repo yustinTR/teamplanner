@@ -85,9 +85,23 @@ export const PlayerNotAnswered: Story = {
   },
 };
 
-/** Coach with nothing planned is asked for the programme. */
-export const CoachNoUpcomingMatch: Story = {
+/** Coach who played before, nothing planned, during the winter break: the restart prompt. */
+export const CoachWinterBreak: Story = {
   args: { now: "2027-01-01T10:00:00Z" },
+  decorators: [withRole(true)],
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(await canvas.findByRole("heading", { name: "Klaar voor de tweede seizoenshelft?" })).toBeInTheDocument();
+    await expect(canvas.getByRole("link", { name: "Programma importeren" })).toHaveAttribute(
+      "href",
+      "/team/settings/import?herstart=1"
+    );
+  },
+};
+
+/** Coach who played before, nothing planned, mid-season: the plain programme prompt. */
+export const CoachNoUpcomingMatch: Story = {
+  args: { now: "2027-04-01T10:00:00Z" },
   decorators: [withRole(true)],
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
