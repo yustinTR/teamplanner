@@ -248,3 +248,7 @@ GTM import with the invite-step events (`share_step_view`, `share_step_skip`, `a
 ## [2026-12-22] query | SEO and usage check December 22
 Pages touched: [[growth-and-seo]]
 Search Console and GA4 read: clicks doubled over 28 days, the tool page now owns "opstelling maken", the theme pages are indexed, and the reply link got its first real use. The GA4 dip of 18 Dec was low traffic, not a tracking fault.
+
+## [2026-12-22] refactor | Coordination theme page
+Pages touched: [[growth-and-seo]]
+Third theme page, for the oog-voet coördinatie queries found in the December 22 reading. Built on develop; the release waits for Yustin's go-ahead.
