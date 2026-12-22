@@ -35,6 +35,7 @@ Android ([[teamplanner-android]]) was built to the web app as it stood on 2026-0
 | Dashboard "next match" block: answered count plus reminder or own answer | yes (2026-12-03) | no | Android owes it |
 | Programme step after creating a team; several matches at once; dashboard prompt when nothing is planned | yes (2026-12-09) | no | Android owes it |
 | Invite step after the programme: paste the squad in one go, share the reply link | yes (develop, 2026-12-14) | no | Android owes it |
+| Season restart prompt on the dashboard (winter break, new season) | yes (develop, 2026-12-22) | no | Android owes it |
 | Player list, detail, CRUD, photo upload, deactivate | yes | yes | parity |
 | Skills radar and EAFC rating / card tier (v2 since 2026-03-02) | yes | yes, 6 axes 1–99, `hasEafcSkills` | parity |
 | Skills editor (coach rates players) | yes | bottom-sheet editor, slider per EAFC attribute, overall on top (2026-10-25, emulator-tested) | parity |
