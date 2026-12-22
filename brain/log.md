@@ -256,3 +256,7 @@ Third theme page, for the oog-voet coördinatie queries found in the December 22
 ## [2026-12-22] refactor | Season restart prompt
 Pages touched: [[onboarding-and-conversion]], [[web-android-parity]]
 Coaches who played before and have nothing planned get a restart card in the winter break and the summer, leading to the import and then the reply link. Built on develop; release and GTM import wait for Yustin's go-ahead. Android owes the same.
+
+## [2026-12-22] refactor | GTM version 10
+Pages touched: [[onboarding-and-conversion]]
+GTM import with the season restart events (`restart_block_view`, `restart_block_click`) merged (only the "App events (GA4)" trigger changed) and published as container version 10 at Yustin's request. The live container script contains both names. The season restart prompt itself went live the same day (merge de98f97).
