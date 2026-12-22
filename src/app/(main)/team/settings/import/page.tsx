@@ -27,8 +27,12 @@ export default function ImportVoetbalNlPage() {
   const [step, setStep] = useState<Step>("url");
   // Reached from the new-team programme step: continue to inviting the squad.
   const [isNewTeam, setIsNewTeam] = useState(false);
+  // Coming from the dashboard's restart prompt: after the import, share the reply link.
+  const [isRestart, setIsRestart] = useState(false);
   useEffect(() => {
-    setIsNewTeam(new URLSearchParams(window.location.search).get("nieuw") === "1");
+    const params = new URLSearchParams(window.location.search);
+    setIsNewTeam(params.get("nieuw") === "1");
+    setIsRestart(params.get("herstart") === "1");
   }, []);
   const [teamUrl, setTeamUrl] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -333,9 +337,15 @@ export default function ImportVoetbalNlPage() {
 
             <Button
               className="w-full"
-              onClick={() => router.push(isNewTeam ? "/team/delen?nieuw=1" : "/team/settings")}
+              onClick={() =>
+                router.push(isNewTeam ? "/team/delen?nieuw=1" : isRestart ? "/team/delen" : "/team/settings")
+              }
             >
-              {isNewTeam ? "Volgende: je team uitnodigen" : "Terug naar instellingen"}
+              {isNewTeam
+                ? "Volgende: je team uitnodigen"
+                : isRestart
+                  ? "Volgende: deel de reageerlink"
+                  : "Terug naar instellingen"}
             </Button>
           </div>
         )}

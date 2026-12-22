@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import Link from "next/link";
 import { CalendarPlus } from "lucide-react";
 import { useAuthStore } from "@/stores/auth-store";
@@ -10,6 +11,9 @@ import { NextMatchCard } from "@/components/molecules/NextMatchCard";
 import { AvailabilityReminder } from "@/components/molecules/AvailabilityReminder";
 import { AvailabilityToggle } from "@/components/molecules/AvailabilityToggle";
 import { ReplyLinkShare } from "@/components/molecules/ReplyLinkShare";
+import { SeasonRestartCard } from "@/components/molecules/SeasonRestartCard";
+import { restartMoment } from "@/lib/season-restart";
+import { trackEvent } from "@/lib/gtm";
 
 interface NextMatchActionProps {
   /** ISO time to treat as "now"; defaults to the current time. */
@@ -31,11 +35,32 @@ export function NextMatchAction({ now }: NextMatchActionProps) {
   const next = matches?.find((m) => m.status === "upcoming" && new Date(m.match_date) > reference);
   const { data: availability } = useAvailability(next?.id);
 
+  // A coach who played before and has nothing planned around a break gets the restart prompt.
+  const restart =
+    currentTeam && isCoach && matches && !next
+      ? restartMoment(
+          matches.map((m) => m.match_date),
+          reference
+        )
+      : null;
+
+  useEffect(() => {
+    if (restart) trackEvent("restart_block_view", { type: restart });
+  }, [restart]);
+
   if (!currentTeam) return null;
 
   if (!next) {
     // Without a next match there is nothing to answer: ask the coach for the programme.
     if (!isCoach || !matches) return null;
+    if (restart) {
+      return (
+        <SeasonRestartCard
+          moment={restart}
+          onAction={(target) => trackEvent("restart_block_click", { type: restart, target })}
+        />
+      );
+    }
     return (
       <section aria-label="Geen wedstrijd gepland" className="rounded-xl bg-white p-4 shadow-md">
         <div className="flex items-start gap-3">

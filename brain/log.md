@@ -252,3 +252,7 @@ Search Console and GA4 read: clicks doubled over 28 days, the tool page now owns
 ## [2026-12-22] refactor | Coordination theme page
 Pages touched: [[growth-and-seo]]
 Third theme page, for the oog-voet coördinatie queries found in the December 22 reading. Built on develop; the release waits for Yustin's go-ahead.
+
+## [2026-12-22] refactor | Season restart prompt
+Pages touched: [[onboarding-and-conversion]], [[web-android-parity]]
+Coaches who played before and have nothing planned get a restart card in the winter break and the summer, leading to the import and then the reply link. Built on develop; release and GTM import wait for Yustin's go-ahead. Android owes the same.
