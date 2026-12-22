@@ -233,6 +233,147 @@ export const EXERCISE_THEMES: ExerciseTheme[] = [
       },
     ],
   },
+  {
+    slug: "coordinatie",
+    label: "Coördinatie",
+    h1: "Coördinatie oefeningen voor voetbal",
+    title: "Coördinatie oefeningen voetbal: 12 oefeningen",
+    metaDescription:
+      "Twaalf coördinatie oefeningen voor voetbal: oog-voet, oog-hand-voet, balans, ritme en reactie. Met een warming-up van vijftien minuten en tips per leeftijd.",
+    intro:
+      "Coördinatie is het vermogen om je lichaam te laten doen wat je hoofd wil, op het juiste moment. Een voetballer met goede coördinatie neemt een bal soepel aan, verliest zijn evenwicht niet in een duel en reageert sneller. Hieronder lees je welke soorten coördinatie er zijn, twaalf oefeningen om ze te trainen en hoe je er een warming-up van maakt.",
+    categories: [],
+    extraSlugs: [
+      "ladder-oefening-speed-ladder",
+      "warming-up-met-hoepels",
+      "reactie-sprint-warming-up",
+      "dynamische-stretching-loopvormen",
+      "kopbal-tik",
+      "kaatsbal-estafette",
+      "tikspel-met-bal",
+      "afwerken-uit-de-stuit",
+    ],
+    listHeading: "Coördinatie oefeningen uit de oefeningenbank",
+    listIntro:
+      "Deze oefeningen uit de oefeningenbank trainen loopcoördinatie, reactie en oog-voet coördinatie met het hele team, elk met opzet, coachingspunten en variaties.",
+    sections: [
+      {
+        heading: "Vijf soorten coördinatie in het voetbal",
+        items: [
+          {
+            name: "Oog-voet coördinatie",
+            text: "De bal zien aankomen en hem op het goede moment met de goede kant van je voet raken. Dit zit in elke aanname, pass en schot.",
+          },
+          {
+            name: "Oog-hand-voet coördinatie",
+            text: "Handen en voeten tegelijk laten samenwerken, zoals bij een inworp, een keeper die uittrapt of een speler die met zijn armen afschermt terwijl hij dribbelt.",
+          },
+          {
+            name: "Evenwicht",
+            text: "Op één been blijven staan terwijl je de bal speelt, in een duel overeind blijven en na een draai meteen verder kunnen.",
+          },
+          {
+            name: "Ritme en loopcoördinatie",
+            text: "Snel en licht op je voeten zijn, je passen aanpassen aan de bal en van tempo wisselen zonder te struikelen.",
+          },
+          {
+            name: "Reactie en oriëntatie",
+            text: "Snel reageren op een signaal, een kaatsende bal of een tegenstander, en weten waar je staat ten opzichte van bal, doel en medespelers.",
+          },
+        ],
+      },
+      {
+        heading: "Twaalf coördinatie oefeningen",
+        items: [
+          {
+            name: "Jongleren met een tennisbal",
+            text: "Gooi een tennisbal omhoog, laat hem één keer stuiten en speel hem met je voet terug in je handen. Om en om links en rechts. Lukt dat, haal het stuiten eruit.",
+          },
+          {
+            name: "Bal werpen en aannemen",
+            text: "Gooi de voetbal omhoog, klap in je handen of draai een rondje en neem de bal aan met voet, dij of borst. Een goede oefening voor oog-hand-voet coördinatie.",
+          },
+          {
+            name: "Twee ballen tegelijk",
+            text: "Dribbel met je voet een voetbal en stuit tegelijk met je hand een tennisbal. Begin stilstaand, ga dan lopen. Moeilijk, en juist daarom goed voor oog-hand-voet coördinatie.",
+          },
+          {
+            name: "Kaatsen tegen de muur met één aanraking",
+            text: "Speel de bal tegen een muur en speel hem direct terug zonder aannemen, om en om links en rechts. Ga dichterbij staan als het niet lukt.",
+          },
+          {
+            name: "Loopladder",
+            text: "Eén voet per vak, twee voeten per vak, zijwaarts en in en uit. Leg na de ladder een bal klaar die de speler meteen moet passen, zodat het voetbal blijft.",
+          },
+          {
+            name: "Hoepels of ringen",
+            text: "Leg hoepels in een patroon en laat spelers hinkelen, springen met twee benen of in een vast ritme lopen: links, rechts, beide. Daarna met bal aan de voet langs de hoepels.",
+          },
+          {
+            name: "Staan op één been",
+            text: "Sta op één been en tik de bal met de zool van het andere been op de grond, naar voren, opzij en naar achteren. Dertig seconden per been, ogen dicht voor gevorderden.",
+          },
+          {
+            name: "Hooghouden met opdrachten",
+            text: "Houd hoog en wissel op een roep van de trainer: alleen links, alleen rechts, dij, of de bal laten stuiten en verder gaan. Traint balgevoel en reactie tegelijk.",
+          },
+          {
+            name: "Reactiesprint op kleur",
+            text: "Leg vier gekleurde pionnen in een vierkant. De trainer roept een kleur en de speler sprint ernaartoe, met of zonder bal. Varieer met getallen of handgebaren.",
+          },
+          {
+            name: "Spiegelen",
+            text: "Twee spelers staan tegenover elkaar. De een beweegt zijwaarts, draait of hurkt, de ander doet het precies na. Wissel na dertig seconden. Goed voor oriëntatie en voetenwerk.",
+          },
+          {
+            name: "Kopbal uit de hand",
+            text: "Gooi de bal zacht omhoog en kop hem terug in je handen. Let op: ogen open, met het voorhoofd raken. Voor jonge spelers met een zachte bal.",
+          },
+          {
+            name: "Afwerken uit de stuit",
+            text: "De trainer gooit de bal op, de speler laat hem één keer stuiten en schiet op doel. De speler moet inschatten waar de bal komt en zijn passen daarop aanpassen.",
+          },
+        ],
+      },
+      {
+        heading: "Zo maak je er een warming-up van vijftien minuten van",
+        paragraphs: [
+          "Begin met vijf minuten loopcoördinatie zonder bal: loopladder of hoepels, rustig opbouwend in tempo. Doe daarna vijf minuten oog-voet coördinatie met bal, zoals kaatsen tegen een muur of bal werpen en aannemen in tweetallen. Sluit af met vijf minuten reactie: reactiesprints op kleur of spiegelen, zodat de spelers scherp aan de rest van de training beginnen.",
+          "Twee keer per week een korte coördinatieblok werkt beter dan één lange sessie. Houd het kort en afwisselend: coördinatie train je het best als spelers nog fris zijn.",
+        ],
+      },
+      {
+        heading: "Coördinatie per leeftijd",
+        paragraphs: [
+          "Tussen ongeveer zes en twaalf jaar leren kinderen bewegingen het snelst. Bij JO8 tot en met JO10 is coördinatie daarom een vast onderdeel: veel verschillende bewegingen, veel spelvormen en vooral plezier. Gebruik tikspellen, hoepels en werpen en vangen.",
+          "Bij JO11 tot en met JO13 koppel je coördinatie aan techniek: loopladder gevolgd door een pass, of een aanname na een draai. In de groeispurt rond twaalf tot veertien jaar lopen spelers soms tijdelijk wat houterig; extra evenwichts- en ritmeoefeningen helpen dan.",
+          "Bij oudere jeugd en senioren zit coördinatie vooral in de warming-up en in snel voetenwerk: korte reactiesprints, ladder en kaatsen met één aanraking.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "Wat is oog-voet coördinatie bij voetbal?",
+        answer:
+          "Het vermogen om de bal te zien aankomen en hem op het juiste moment met de juiste kant van je voet te raken. Je traint het met kaatsen tegen een muur, jongleren met een tennisbal en bal werpen en aannemen.",
+      },
+      {
+        question: "Hoe train je oog-hand-voet coördinatie?",
+        answer:
+          "Met oefeningen waarbij handen en voeten tegelijk iets doen: een voetbal dribbelen en tegelijk een tennisbal stuiten, de bal opgooien en met de voet aannemen, of een inworp gevolgd door een aanname.",
+      },
+      {
+        question: "Op welke leeftijd train je coördinatie het best?",
+        answer:
+          "Tussen ongeveer zes en twaalf jaar leren kinderen bewegingen het snelst, dus bij JO8 tot en met JO12 hoort coördinatie in elke training. Daarna blijft het nuttig in de warming-up.",
+      },
+      {
+        question: "Hoe lang moet een coördinatietraining duren?",
+        answer:
+          "Tien tot vijftien minuten per training is genoeg, bij voorkeur aan het begin als spelers nog fris zijn. Wissel de oefeningen af zodat het uitdagend blijft.",
+      },
+    ],
+  },
 ];
 
 export function themePath(slug: string): string {

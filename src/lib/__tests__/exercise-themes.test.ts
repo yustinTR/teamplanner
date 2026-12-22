@@ -35,6 +35,8 @@ const library = [
   exercise({ title: "Rondo 4 tegen 2", category: "warming_up" }),
   exercise({ title: "Muur-pass oefening", category: "passing" }),
   exercise({ title: "Penalty training", category: "afwerken" }),
+  exercise({ title: "Ladder oefening (speed ladder)", category: "conditie" }),
+  exercise({ title: "Reactie-sprint warming-up", category: "warming_up" }),
 ];
 
 describe("exercise themes", () => {
@@ -64,6 +66,7 @@ describe("exercise themes", () => {
     expect(exercisesForTheme(library, thuis).map((e) => e.title)).toEqual([
       "Muur-pass oefening",
       "Penalty training",
+      "Ladder oefening (speed ladder)",
     ]);
   });
 
@@ -71,5 +74,14 @@ describe("exercise themes", () => {
     expect(themesForExercise(library[1]).map((t) => t.slug)).toEqual(["positiespel"]);
     expect(themesForExercise(library[3]).map((t) => t.slug)).toEqual(["thuis"]);
     expect(themesForExercise(library[0])).toEqual([]);
+    expect(themesForExercise(library[5]).map((t) => t.slug)).toEqual(["thuis", "coordinatie"]);
+  });
+
+  it("lists the coordination exercises in the order given", () => {
+    const coordinatie = getExerciseTheme("coordinatie")!;
+    expect(exercisesForTheme(library, coordinatie).map((e) => e.title)).toEqual([
+      "Ladder oefening (speed ladder)",
+      "Reactie-sprint warming-up",
+    ]);
   });
 });
