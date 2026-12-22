@@ -244,3 +244,7 @@ New teams paste their squad and share the reply link right after adding matches.
 ## [2026-12-14] refactor | GTM version 9
 
 GTM import with the invite-step events (`share_step_view`, `share_step_skip`, `add_players_bulk`) merged (only the "App events (GA4)" trigger changed) and published as container version 9 at Yustin's request. The live container script contains all three names.
+
+## [2026-12-22] query | SEO and usage check December 22
+Pages touched: [[growth-and-seo]]
+Search Console and GA4 read: clicks doubled over 28 days, the tool page now owns "opstelling maken", the theme pages are indexed, and the reply link got its first real use. The GA4 dip of 18 Dec was low traffic, not a tracking fault.
