@@ -264,3 +264,7 @@ GTM import with the season restart events (`restart_block_view`, `restart_block_
 ## [2026-12-28] query | Analysis December 28
 Pages touched: [[onboarding-and-conversion]], [[growth-and-seo]]
 Search Console, GA4 and the database read. Main finding: coaches fill in availability for the whole squad themselves; players hardly answer on their own. New teams mostly stop after one match. "Intensieve conditietraining" is a new search opportunity. The restart prompt has no data yet because no target coach signed in over Christmas.
+
+## [2026-12-28] build | Conditioning theme page
+Pages touched: [[growth-and-seo]]
+Built `/voetbaloefeningen/thema/conditie` at Yustin's request, aimed at "intensieve conditietraining". Not yet live.
