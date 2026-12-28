@@ -374,6 +374,103 @@ export const EXERCISE_THEMES: ExerciseTheme[] = [
       },
     ],
   },
+  {
+    slug: "conditie",
+    label: "Conditietraining",
+    h1: "Conditietraining voor voetbal",
+    title: "Conditietraining voetbal: intensieve oefeningen",
+    metaDescription:
+      "Intensieve conditietraining voor voetbal: interval, sprint-herstel en partijvormen met bal. Met een schema voor de voorbereiding en tips per leeftijd.",
+    intro:
+      "Voetbal is geen duurloop: een speler sprint, herstelt kort en sprint weer, tientallen keren per wedstrijd. Een goede conditietraining bootst dat na. Daarom werken intensieve vormen met korte, harde inspanningen en korte rust beter dan rondjes om het veld, en het liefst met bal. Hieronder staan de oefeningen die het meeste opleveren, een schema voor de voorbereiding en wat je per leeftijd wel en niet doet.",
+    categories: ["conditie"],
+    extraSlugs: [
+      "conditiespel-3-tegen-3-non-stop",
+      "conditiespel-koning-van-het-veld",
+      "sprint-herstel-training",
+      "intervalsprints-met-bal",
+      "pressing-na-balverlies",
+      "rondo-6-tegen-3",
+    ],
+    listHeading: "Conditieoefeningen uit de oefeningenbank",
+    listIntro:
+      "Eerst de intensieve vormen, daarna de rest van de conditieoefeningen. Elke oefening heeft een opzet, uitleg en variaties, en je zet hem met één klik in je trainingsplan.",
+    sections: [
+      {
+        heading: "Wat is intensieve conditietraining?",
+        paragraphs: [
+          "Bij intensieve conditietraining werk je kort en hard: tien seconden tot vier minuten op hoog tempo, gevolgd door een rustpauze die even lang of korter is. Zo train je precies wat een voetballer nodig heeft: snel herstellen tussen sprints en het tempo volhouden tot de laatste minuut.",
+          "De beste manier is met bal. Een partijvorm van 3 tegen 3 op een klein veld laat spelers net zo hard werken als losse sprints, maar ze blijven tegelijk aannemen, passen en beslissen. Spelers vinden het bovendien leuker, dus ze gaan harder.",
+        ],
+      },
+      {
+        heading: "Zes intensieve vormen die werken",
+        items: [
+          {
+            name: "Partijvorm 3 tegen 3 non-stop",
+            text: "Op een veld van ongeveer 20 bij 15 meter met kleine doeltjes. Twee minuten spelen, twee minuten rust, vier tot zes keer. Ballen klaarleggen langs de kant zodat het spel nooit stilligt.",
+          },
+          {
+            name: "Koning van het veld",
+            text: "Drie teams: twee spelen, het derde rust. Wie scoort blijft staan, de verliezer wisselt. Het wedstrijdelement zorgt dat iedereen vol gaat zonder dat je hoeft te roepen.",
+          },
+          {
+            name: "Sprint-herstel",
+            text: "Sprint 20 meter, jog 40 meter terug, direct weer sprinten. Zes herhalingen per serie, drie series met twee minuten rust. Traint het herhaald sprinten dat in elke wedstrijd terugkomt.",
+          },
+          {
+            name: "Intervalsprints met bal",
+            text: "Dribbel op hoog tempo 30 meter, jog terug met de bal en herhaal. Acht tot tien keer. Wie de bal kwijtraakt gaat te snel; tempo en balcontrole moeten samen omhoog.",
+          },
+          {
+            name: "Pressing na balverlies",
+            text: "In een partijvorm moet het team dat de bal verliest binnen vijf seconden druk zetten. Zwaar voor de longen en meteen een tactische les die je in de wedstrijd terugziet.",
+          },
+          {
+            name: "Rondo op hoog tempo",
+            text: "Een rondo van 6 tegen 3 met wisselende verdedigers elke dertig seconden. Wie de bal verovert gaat direct naar buiten. Kort, intensief en veel balcontacten.",
+          },
+        ],
+      },
+      {
+        heading: "Schema voor de voorbereiding",
+        paragraphs: [
+          "Week één en twee: bouw rustig op met langere blokken van vier minuten partijvorm en vier minuten rust, plus een rustige duurloop van een kwartier aan het einde. Week drie en vier: kortere blokken van twee minuten op hoger tempo en sprint-herstel series. Vanaf week vijf houd je één intensief blok van twintig minuten per training vast, ook in de competitie.",
+          "Voor de tweede seizoenshelft na de winterstop zijn twee tot drie weken genoeg om het niveau terug te halen. Plan de zwaarste training niet in de dagen vlak voor een wedstrijd: twee dagen rust ervoor is een goede regel.",
+        ],
+      },
+      {
+        heading: "Conditietraining per leeftijd",
+        paragraphs: [
+          "Bij de jongste jeugd tot ongeveer JO11 is losse conditietraining niet nodig. Kinderen bouwen conditie op door veel te spelen: tikspellen, estafettes en kleine partijvormen. Losse sprints of rondjes lopen kosten alleen plezier.",
+          "Van JO12 tot JO15 kun je partijvormen bewust intensiever maken met kleinere velden en kortere blokken. Let in de groeispurt op klachten aan knieën en hielen en houd het aantal sprints beperkt.",
+          "Bij JO17, JO19 en senioren past een vast intensief blok per training, met in de voorbereiding ook sprint-herstel en interval zonder bal. Doseer bij senioren op niveau: een team dat één keer per week traint heeft meer aan partijvormen dan aan zware loopsessies.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "Wat is een goede intensieve conditietraining voor voetbal?",
+        answer:
+          "Korte, harde blokken met rust, het liefst met bal. Bijvoorbeeld een partijvorm van 3 tegen 3 van twee minuten met twee minuten rust, vier tot zes keer, of sprint-herstel series van 20 meter sprinten en 40 meter joggen.",
+      },
+      {
+        question: "Hoe lang moet een conditietraining duren?",
+        answer:
+          "Een intensief blok van vijftien tot twintig minuten per training is genoeg. Meer is vaak niet beter: de kwaliteit van de sprints zakt en het risico op blessures stijgt.",
+      },
+      {
+        question: "Kun je conditie trainen met bal?",
+        answer:
+          "Ja, en dat werkt meestal beter. Kleine partijvormen, pressingvormen en rondo's op hoog tempo zijn net zo zwaar als hardlopen, maar spelers trainen tegelijk techniek en beslissingen en gaan harder omdat het leuk is.",
+      },
+      {
+        question: "Hoe snel bouw je conditie op na de winterstop?",
+        answer:
+          "Twee tot drie weken met twee trainingen per week is meestal genoeg. Begin met langere blokken op een rustiger tempo en maak ze daarna korter en intensiever.",
+      },
+    ],
+  },
 ];
 
 export function themePath(slug: string): string {
