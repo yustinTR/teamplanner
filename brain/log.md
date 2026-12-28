@@ -260,3 +260,7 @@ Coaches who played before and have nothing planned get a restart card in the win
 ## [2026-12-22] refactor | GTM version 10
 Pages touched: [[onboarding-and-conversion]]
 GTM import with the season restart events (`restart_block_view`, `restart_block_click`) merged (only the "App events (GA4)" trigger changed) and published as container version 10 at Yustin's request. The live container script contains both names. The season restart prompt itself went live the same day (merge de98f97).
+
+## [2026-12-28] query | Analysis December 28
+Pages touched: [[onboarding-and-conversion]], [[growth-and-seo]]
+Search Console, GA4 and the database read. Main finding: coaches fill in availability for the whole squad themselves; players hardly answer on their own. New teams mostly stop after one match. "Intensieve conditietraining" is a new search opportunity. The restart prompt has no data yet because no target coach signed in over Christmas.
