@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useAuthStore } from "@/stores/auth-store";
 import { Button } from "@/components/atoms/Button";
 import { Input } from "@/components/atoms/Input";
@@ -25,15 +25,11 @@ export default function ImportVoetbalNlPage() {
   const { currentTeam, isCoach } = useAuthStore();
 
   const [step, setStep] = useState<Step>("url");
+  const searchParams = useSearchParams();
   // Reached from the new-team programme step: continue to inviting the squad.
-  const [isNewTeam, setIsNewTeam] = useState(false);
+  const isNewTeam = searchParams.get("nieuw") === "1";
   // Coming from the dashboard's restart prompt: after the import, share the reply link.
-  const [isRestart, setIsRestart] = useState(false);
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    setIsNewTeam(params.get("nieuw") === "1");
-    setIsRestart(params.get("herstart") === "1");
-  }, []);
+  const isRestart = searchParams.get("herstart") === "1";
   const [teamUrl, setTeamUrl] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [isConfirming, setIsConfirming] = useState(false);
