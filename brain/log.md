@@ -272,3 +272,7 @@ Built `/voetbaloefeningen/thema/conditie` at Yustin's request, aimed at "intensi
 ## [2026-12-30] build | Android catches up on six features
 Pages touched: [[web-android-parity]]
 Reminder, reply link, next-match block, programme step, invite step and season restart card built on Android at Yustin's request, without a release. The create-team screen was missing and came along. Testing on the emulator exposed silent save failures and UTC times in the existing app; fixed in code, unreleased.
+
+## [2026-12-30] build | Android 1.6.0 submitted
+Pages touched: [[web-android-parity]]
+Version 1.6.0 (versionCode 10) submitted to the closed test at Yustin's request; in review. 1.5.0 is live there. Three of the twelve testers needed for production are opted in.
