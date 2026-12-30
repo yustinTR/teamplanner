@@ -2,27 +2,34 @@
 
 import { ExternalLink } from "lucide-react";
 import { trackEvent } from "@/lib/gtm";
-import { TESTER_GROUP_URL, TESTER_OPT_IN_URL } from "@/lib/android-testing";
+import { PLAY_STORE_URL, TESTER_GROUP_URL, TESTER_OPT_IN_URL } from "@/lib/android-testing";
 
 const steps = [
   {
     key: "group",
     title: "Word lid van de testgroep",
-    body: "Open de Google-groep en klik op “Lid worden”. Je hebt alleen een Google-account nodig; de groep stuurt geen e-mails.",
+    body: "Log in met het Google-account van je telefoon en klik op “Lid worden van groep”. De groep stuurt geen e-mails.",
     href: TESTER_GROUP_URL,
     label: "Naar de Google-groep",
   },
   {
     key: "opt_in",
-    title: "Meld je aan als tester en installeer",
-    body: "Open de testpagina, klik op “Tester worden” en installeer MyTeamPlanner uit de Play Store. Laat de app daarna gewoon op je telefoon staan.",
+    title: "Meld je aan als tester",
+    body: "Open de testpagina met hetzelfde Google-account en klik op “Tester worden”.",
     href: TESTER_OPT_IN_URL,
     label: "Naar de testpagina",
+  },
+  {
+    key: "install",
+    title: "Installeer de app en log in",
+    body: "Installeer MyTeamPlanner op je telefoon, open de app en log in met je account van myteamplanner.nl. Nog geen account? Dat maak je gratis in de app. Laat de app daarna gewoon staan.",
+    href: PLAY_STORE_URL,
+    label: "Naar de Play Store",
   },
 ];
 
 /**
- * The two Play closed-test steps. Each click pushes `android_tester_step`
+ * The Play closed-test steps, ending with a login in the app itself. Each click pushes `android_tester_step`
  * so GTM shows how far visitors get.
  */
 export function AndroidTesterSteps() {

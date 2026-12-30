@@ -21,6 +21,7 @@ import { ensureEafcFormat, calculateOverallRating, getCardTier, hasEafcSkills } 
 import { useShareImage } from "@/hooks/use-share-image";
 import { buildShareLineupData, lineupAsText, lineupPositions } from "@/lib/share-lineup";
 import { trackEvent } from "@/lib/gtm";
+import { AndroidAppHint } from "@/components/molecules/AndroidAppHint";
 import { FollowLinkPrompt } from "@/components/molecules/FollowLinkPrompt";
 import { useFollowLink } from "@/hooks/use-follow-link";
 import { dismissHint, isHintDismissed } from "@/lib/onboarding";
@@ -59,7 +60,10 @@ export function LineupView({ matchId, matchOpponent, matchDate }: LineupViewProp
   // "off" until a share; "offer" shows the prompt; "on" after enabling here; "closed" when dismissed
   const [followPrompt, setFollowPrompt] = useState<"off" | "offer" | "on" | "closed">("off");
 
+  const [shared, setShared] = useState(false);
+
   function afterShare() {
+    setShared(true);
     if (isCoach && !currentTeam?.share_token && !isHintDismissed(FOLLOW_PROMPT_KEY)) {
       setFollowPrompt("offer");
     }
@@ -197,6 +201,9 @@ export function LineupView({ matchId, matchOpponent, matchDate }: LineupViewProp
           }}
         />
       )}
+
+      {/* One request at a time: only when the follow link has nothing to ask */}
+      {shared && followPrompt === "off" && <AndroidAppHint placement="after_share" />}
 
       <div className="relative aspect-[68/105] w-full overflow-hidden rounded-lg bg-green-600">
         {/* Field markings */}

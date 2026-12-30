@@ -3,6 +3,7 @@
 import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Copy, Share2 } from "lucide-react";
+import { AndroidAppHint } from "@/components/molecules/AndroidAppHint";
 import { ShareLineupCard } from "@/components/molecules/ShareLineupCard";
 import { useShareImage } from "@/hooks/use-share-image";
 import { trackEvent } from "@/lib/gtm";
@@ -245,6 +246,8 @@ export function LineupMakerTool({ initialNames = "", initialFormat = "senioren" 
               <ArrowRight className="size-4" />
             </Link>
           </aside>
+
+          <AndroidAppHint placement="tool" androidOnly />
         </section>
       )}
     </div>
