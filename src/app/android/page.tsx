@@ -3,12 +3,12 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { AndroidTesterSteps } from "@/components/molecules/AndroidTesterSteps";
 import { TesterShareButton } from "@/components/molecules/TesterShareButton";
-import { TEST_DAYS, TESTERS_NEEDED } from "@/lib/android-testing";
+import { TEST_DAYS, TESTERS_LEFT, TESTERS_NEEDED } from "@/lib/android-testing";
 
 export const metadata: Metadata = {
   title: "Android-app installeren",
   description:
-    "Installeer de MyTeamPlanner Android-app via Google Play in twee stappen en help de app de Play Store in. Gratis, zelfde account als de webversie.",
+    "Installeer de MyTeamPlanner Android-app via Google Play in drie stappen en help de app de Play Store in. Gratis, zelfde account als de webversie.",
   alternates: {
     canonical: "https://www.myteamplanner.nl/android",
   },
@@ -33,11 +33,11 @@ export default function AndroidPage() {
       </p>
 
       <div className="mb-8 rounded-xl border border-primary-200 bg-primary-50 p-4 text-sm text-primary-900">
-        <p className="font-semibold">We zoeken {TESTERS_NEEDED} testers</p>
+        <p className="font-semibold">Nog {TESTERS_LEFT} van de {TESTERS_NEEDED} testers nodig</p>
         <p className="mt-1 text-primary-800">
           Google zet een nieuwe app pas in de Play Store als {TESTERS_NEEDED} mensen hem{" "}
-          {TEST_DAYS} dagen op hun telefoon hebben. Je hoeft niets bijzonders te doen: installeer
-          de app en laat hem staan. Ken je andere trainers, spelers of ouders met Android? Stuur
+          {TEST_DAYS} dagen op hun telefoon hebben. Installeer de app, log in
+          en laat hem staan. Ken je andere trainers, spelers of ouders met Android? Stuur
           deze pagina door.
         </p>
         <TesterShareButton placement="android_page" className="mt-3" label="Stuur deze pagina door" />
@@ -48,7 +48,7 @@ export default function AndroidPage() {
       <section className="mt-10 space-y-3 text-sm text-muted-foreground">
         <h2 className="text-base font-semibold text-neutral-900">Goed om te weten</h2>
         <p>
-          Gebruik voor beide stappen het Google-account dat ook op je Android-telefoon staat.
+          Gebruik voor alle stappen het Google-account dat ook op je Android-telefoon staat.
           Anders zie je de app niet in de Play Store.
         </p>
         <p>

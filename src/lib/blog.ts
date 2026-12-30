@@ -352,6 +352,7 @@ export const blogPosts: BlogPost[] = [
           { label: "Alle 79 voetbaloefeningen bekijken", href: "/voetbaloefeningen" },
           { label: "Positiespel oefeningen", href: "/voetbaloefeningen/thema/positiespel" },
           { label: "Coördinatie oefeningen", href: "/voetbaloefeningen/thema/coordinatie" },
+          { label: "Conditietraining", href: "/voetbaloefeningen/thema/conditie" },
           { label: "Oefeningen voor JO8 en JO9", href: "/voetbaloefeningen/leeftijd/jo8-jo9" },
           { label: "Oefeningen voor JO10", href: "/voetbaloefeningen/leeftijd/jo10" },
           { label: "Oefeningen voor JO11 en JO12", href: "/voetbaloefeningen/leeftijd/jo11-jo12" },

@@ -4,12 +4,12 @@ Doel: 12 testers die 14 dagen achter elkaar aangemeld blijven. Link voor iederee
 
 ## 1. WhatsApp — trainers en ouders van je eigen club
 
-> Hoi! Ik heb MyTeamPlanner gebouwd, een gratis app voor opstellingen, wissels en beschikbaarheid. De Android-app wil ik in de Play Store krijgen, maar Google eist eerst 12 testers die de app 14 dagen op hun telefoon hebben. Heb jij Android en wil je helpen? Twee klikken: https://www.myteamplanner.nl/android
+> Hoi! Ik heb MyTeamPlanner gebouwd, een gratis app voor opstellingen, wissels en beschikbaarheid. De Android-app wil ik in de Play Store krijgen, maar Google eist eerst 12 testers die de app 14 dagen op hun telefoon hebben. Heb jij Android en wil je helpen? Aanmelden doe je hier: https://www.myteamplanner.nl/android
 > Je hoeft niets bijzonders te doen, alleen installeren en laten staan. Dank je!
 
 ## 2. WhatsApp — de eigen teamapp (coach naar spelers/ouders)
 
-> Voor wie Android heeft: de app die we voor opstellingen en beschikbaarheid gebruiken zoekt testers voor de Play Store. Aanmelden kost twee klikken: https://www.myteamplanner.nl/android
+> Voor wie Android heeft: de app die we voor opstellingen en beschikbaarheid gebruiken zoekt testers voor de Play Store. Aanmelden doe je hier: https://www.myteamplanner.nl/android
 
 ## 3. Facebook-groepen voor voetbaltrainers / jeugdcoördinatoren
 
@@ -28,6 +28,31 @@ Engels. Werkt op wederkerigheid: test zelf ook de apps van anderen die reageren,
 > 1. Join the group: https://groups.google.com/g/myteamplanner-android-testers
 > 2. Opt in: https://play.google.com/apps/testing/nl.myteamplanner.app
 > Comment with your app link and I'll install yours and keep it for 14 days.
+
+## 5. Eenmalige e-mail aan gebruikers
+
+Status: concept, nog niet verstuurd. Ontvangers: bevestigde accounts, zonder Yustin en de mensen die al tester zijn (46 op 2026-12-30). Pas versturen als de herstelde pagina `/android` live staat.
+
+Onderwerp: **Help je mee om MyTeamPlanner in de Play Store te krijgen?**
+
+> Hoi,
+>
+> Je hebt een account bij MyTeamPlanner, de gratis app voor je voetbalteam. Er is nu ook een Android-app, maar Google zet die pas in de Play Store als 12 mensen hem 14 dagen achter elkaar testen. We zijn met 3, dus we zoeken er nog 9.
+>
+> Heb je een Android-telefoon? Dan help je zo:
+>
+> 1. Word lid van de testgroep en meld je aan als tester
+> 2. Installeer de app en log in met je gewone account
+> 3. Laat de app minstens 14 dagen staan en gebruik hem voor je team
+>
+> [Ik doe mee] → https://www.myteamplanner.nl/android?utm_source=email&utm_medium=email&utm_campaign=android_testers
+>
+> Heb je een iPhone? Dan help je door deze mail door te sturen naar iemand in je team met Android.
+>
+> Alvast bedankt!
+> Yustin, maker van MyTeamPlanner
+>
+> Je krijgt deze mail eenmalig omdat je een account hebt bij MyTeamPlanner. Geen mail meer ontvangen? [Afmelden]
 
 ## Bijhouden
 

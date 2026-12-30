@@ -26,6 +26,7 @@ import {
   demoSubstitutionPlan,
 } from "@/lib/blog-cta-demo";
 import { Breadcrumbs } from "@/components/molecules/Breadcrumbs";
+import { AndroidAppHint } from "@/components/molecules/AndroidAppHint";
 import { BlogCta } from "@/components/molecules/BlogCta";
 import { ShareLineupCard } from "@/components/molecules/ShareLineupCard";
 import { ShareSubstitutionPlan } from "@/components/molecules/ShareSubstitutionPlan";
@@ -271,6 +272,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             secondaryHref={post.featureLink}
             secondaryLabel={post.featureLabel}
           />
+
+          <AndroidAppHint placement="blog" androidOnly className="mt-6" />
         </div>
       </article>
 

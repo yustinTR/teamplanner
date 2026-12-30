@@ -256,3 +256,23 @@ Third theme page, for the oog-voet coördinatie queries found in the December 22
 ## [2026-12-22] refactor | Season restart prompt
 Pages touched: [[onboarding-and-conversion]], [[web-android-parity]]
 Coaches who played before and have nothing planned get a restart card in the winter break and the summer, leading to the import and then the reply link. Built on develop; release and GTM import wait for Yustin's go-ahead. Android owes the same.
+
+## [2026-12-22] refactor | GTM version 10
+Pages touched: [[onboarding-and-conversion]]
+GTM import with the season restart events (`restart_block_view`, `restart_block_click`) merged (only the "App events (GA4)" trigger changed) and published as container version 10 at Yustin's request. The live container script contains both names. The season restart prompt itself went live the same day (merge de98f97).
+
+## [2026-12-28] query | Analysis December 28
+Pages touched: [[onboarding-and-conversion]], [[growth-and-seo]]
+Search Console, GA4 and the database read. Main finding: coaches fill in availability for the whole squad themselves; players hardly answer on their own. New teams mostly stop after one match. "Intensieve conditietraining" is a new search opportunity. The restart prompt has no data yet because no target coach signed in over Christmas.
+
+## [2026-12-28] build | Conditioning theme page
+Pages touched: [[growth-and-seo]]
+Built `/voetbaloefeningen/thema/conditie` at Yustin's request, aimed at "intensieve conditietraining". Not yet live.
+
+## [2026-12-30] build | Android catches up on six features
+Pages touched: [[web-android-parity]]
+Reminder, reply link, next-match block, programme step, invite step and season restart card built on Android at Yustin's request, without a release. The create-team screen was missing and came along. Testing on the emulator exposed silent save failures and UTC times in the existing app; fixed in code, unreleased.
+
+## [2026-12-30] build | Android 1.6.0 submitted
+Pages touched: [[web-android-parity]]
+Version 1.6.0 (versionCode 10) submitted to the closed test at Yustin's request; in review. 1.5.0 is live there. Three of the twelve testers needed for production are opted in.
