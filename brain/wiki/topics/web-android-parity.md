@@ -2,7 +2,7 @@
 type: topic
 title: Web ↔ Android parity ledger
 created: 2026-10-23
-updated: 2026-10-25
+updated: 2026-12-30
 tags: [android, parity, web, process]
 sources: ["[[2026-03-13-android-phase2-core-screens-design]]", "[[2026-03-13-android-phase3-interaction-design]]", "[[2026-03-13-android-phase4-complex-features-design]]"]
 ---
@@ -30,12 +30,12 @@ Android ([[teamplanner-android]]) was built to the web app as it stood on 2026-0
 | Loan players (leen-spelers, `match_players`) | yes (2026-02-20) | yes (2026-03-13) | parity |
 | Availability toggle and grid; coach sets it for players without accounts | yes (coach-set: 2026-04-10) | yes (coach-set: 2026-03-13) | parity — Android led |
 | Availability grid live via Realtime | yes — but never worked until 2026-10-26: the `supabase_realtime` publication had no tables | subscribes to `availability` changes; connected only since the OkHttp Ktor engine (2026-10-26, seen live on the emulator: count changed after a database write) | parity, verified |
-| Coach reminder for players who have not answered (share a ready-made message) | yes (2026-11-10) | no | Android owes it: a button under the grid that opens the share sheet with the same text |
-| Reply link: answer availability without an account (`/reageer/<token>`), ready-made invite message, reset in settings | yes (2026-12-03) | no | The page is web-only by nature. Android owes the share button for the reply link (settings and dashboard) and the reminder text that points at it |
-| Dashboard "next match" block: answered count plus reminder or own answer | yes (2026-12-03) | no | Android owes it |
-| Programme step after creating a team; several matches at once; dashboard prompt when nothing is planned | yes (2026-12-09) | no | Android owes it |
-| Invite step after the programme: paste the squad in one go, share the reply link | yes (develop, 2026-12-14) | no | Android owes it |
-| Season restart prompt on the dashboard (winter break, new season) | yes (develop, 2026-12-22) | no | Android owes it |
+| Coach reminder for players who have not answered (share a ready-made message) | yes (2026-11-10) | yes, button above the grid, share sheet with the same text — emulator-tested 2026-12-30, unreleased | parity in code — ships with the next Android release |
+| Reply link: answer availability without an account (`/reageer/<token>`), ready-made invite message, reset in settings | yes (2026-12-03) | yes, share and copy on the dashboard and in settings, reset in settings; the page itself is web-only by nature — emulator-tested 2026-12-30, unreleased | parity in code — ships with the next Android release |
+| Dashboard "next match" block: answered count plus reminder or own answer | yes (2026-12-03) | yes, coach and player view — emulator-tested 2026-12-30, unreleased | parity in code — ships with the next Android release |
+| Programme step after creating a team; several matches at once; dashboard prompt when nothing is planned | yes (2026-12-09) | yes, plus the create-team screen it follows, which Android never had — emulator-tested 2026-12-30, unreleased | parity in code — ships with the next Android release |
+| Invite step after the programme: paste the squad in one go, share the reply link | yes (develop, 2026-12-14) | yes — emulator-tested 2026-12-30, unreleased | parity in code — ships with the next Android release |
+| Season restart prompt on the dashboard (winter break, new season) | yes (develop, 2026-12-22) | yes — emulator-tested 2026-12-30, unreleased | parity in code — ships with the next Android release |
 | Player list, detail, CRUD, photo upload, deactivate | yes | yes | parity |
 | Skills radar and EAFC rating / card tier (v2 since 2026-03-02) | yes | yes, 6 axes 1–99, `hasEafcSkills` | parity |
 | Skills editor (coach rates players) | yes | bottom-sheet editor, slider per EAFC attribute, overall on top (2026-10-25, emulator-tested) | parity |
@@ -115,6 +115,7 @@ Platform-forced, written down so they stop being questions:
 ## Risks and tensions
 
 - **Column and JSON drift was real.** The first emulator run ([[2026-10-23-android-emulator-test-setup]]) found that Android read `detailed_position` / `shirt_number` / `photo_path` (schema: `primary_position`, `jersey_number`, `photo_url`), `instructions` (`setup_instructions`), a `minutes_played` that does not exist, and decoded the substitution plan with snake_case keys while the web writes camelCase. All fixed on 2026-10-23; the shared-fixture test is still missing.
+- **Saving failed silently on Android.** Found 2026-12-30 while porting the six features: the final score, the lineup and event attendance were sent in a form that could not be saved, and the view models swallow the error, so the coach saw nothing. The score failure was reproduced in the app; availability, lineup and attendance had the same fault in the code. Edits also skipped fields set back to their default (ratings on, away to home, goals to 0), and times were shown in UTC. All fixed in code with `WritePayloadTest`, unreleased: version 1.5.0 and older still have them. Most failed saves still show no message.
 - **Copied constants and algorithms** are the drift engine. A shared test fixture (same lineup input, same expected output on both sides) would catch it; none exists (synthesis).
 - **Every gap is real.** Yustin decided on 2026-10-23 that onboarding, match-report sharing and the voetbal.nl import all belong on Android too; nothing in the feature ledger is web-only except marketing, SEO and PWA install.
 - **Two `docs/plans/` folders, one skill set**: a design on one side does not prompt the other. The ledger is the prompt.
@@ -124,5 +125,6 @@ Platform-forced, written down so they stop being questions:
 - Verified 2026-10-25 in code: all five were gaps; all five closed the same day and shipped as closed-test release 5 (1.2.0). Still owed: exercise reordering in a plan; a two-team account to exercise the switcher; a live Realtime check on a device.
 - 2026-10-26: roadmap step 1 finished on both clients (plan image, list sharing); Android release 1.3.0 (versionCode 6) carries it to the closed test. Owed list unchanged.
 - 2026-10-26, later: exercise reordering and the follow-link switch landed on Android. Reordering exposed a shared bug: `(plan_id, sort_order)` is unique, so updating rows one by one (or in parallel, as the web did) collides when two rows swap — both clients now park rows on negative placeholders first. PDF export followed the same afternoon (release 1.4.0, versionCode 7). Both remaining checks done the same day: a second team on the test account shows the switcher, switches data and survives a restart; Realtime was seen live after two fixes (publication tables, OkHttp engine; release 1.4.1). Nothing is owed on Android as of 2026-10-26.
+- 2026-12-30: the six gaps that built up between 2026-11-10 and 2026-12-22 are closed in code. Not checked: the step from a finished voetbal.nl import to the invite screen.
 - Still unverified on a device: the import flow end to end, image sharing through the share sheet, push.
 - Write the shared fixture test: one lineup JSON, decoded by both `src/types/lineup.ts` and `Lineup.kt`, so key drift fails a build instead of a device run.

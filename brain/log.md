@@ -268,3 +268,7 @@ Search Console, GA4 and the database read. Main finding: coaches fill in availab
 ## [2026-12-28] build | Conditioning theme page
 Pages touched: [[growth-and-seo]]
 Built `/voetbaloefeningen/thema/conditie` at Yustin's request, aimed at "intensieve conditietraining". Not yet live.
+
+## [2026-12-30] build | Android catches up on six features
+Pages touched: [[web-android-parity]]
+Reminder, reply link, next-match block, programme step, invite step and season restart card built on Android at Yustin's request, without a release. The create-team screen was missing and came along. Testing on the emulator exposed silent save failures and UTC times in the existing app; fixed in code, unreleased.
